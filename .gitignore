@@ -1,0 +1,76 @@
+# Secrets: never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Provider data stays local (licensing)
+# Use outputs/* instead of outputs/ so a specific subdir (spike-4) can be
+# re-included for its summary files below.
+outputs/*
+web/outputs/
+
+# Spike 4: raw EPA downloads stay local (bulk data; only the manifest is committed)
+data/raw/epa/vehicles.csv
+data/raw/epa/vehicles.csv.zip
+data/raw/epa/tcl/
+data/raw/epa/docs/
+!data/raw/epa/MANIFEST.md
+
+# Spike 4: re-include the subdir so its summary files commit; then ignore the
+# large derived files inside it explicitly.
+!outputs/spike-4/
+outputs/spike-4/backbone.csv
+outputs/spike-4/tcl.csv
+outputs/spike-4/hp_join.csv
+outputs/spike-4/generation_breaks.csv
+outputs/spike-4/unmatched_tcl.csv
+outputs/spike-4/ai/
+
+# Seed build (Part 1): re-include the subdir so summary files commit;
+# ignore per-stage caches and raw AI payloads.
+!outputs/seed/
+outputs/seed/plan_evidence/
+outputs/seed/vpic/
+outputs/seed/marketcheck/
+outputs/seed/stage2/
+outputs/seed/ai/
+outputs/seed/sql/
+
+# Spike 4 Step D dry-run dump (prompts only; contains truth model names
+# but no truth values, kept local to avoid noise in the diff)
+spikes/spike_4/step_d_dry_run.jsonl
+
+# Node / Next.js app (lives in web/)
+web/node_modules/
+web/.next/
+web/out/
+
+# Local app data
+data/garages/
+data/car-art/images/
+data/car-art/wishlist.csv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Claude Code per-user local permissions
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Listing samples with real URLs/VINs stay local
+data/samples/*.csv
+spikes/*/links.txt
+outputs/seed/review/family_marketcheck.csv

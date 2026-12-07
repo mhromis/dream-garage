@@ -1,0 +1,23 @@
+{
+  "Count": 1,
+  "Message": "Results returned successfully",
+  "Results": [
+    {
+      "Make": "FREIGHTLINER",
+      "Model": "FL70",
+      "ModelYear": "1989",
+      "Trim": "",
+      "BodyClass": "Truck",
+      "EngineModel": "",
+      "EngineConfiguration": "",
+      "EngineHP": "",
+      "DriveType": "",
+      "TransmissionStyle": "",
+      "TransmissionSpeeds": "",
+      "DisplacementL": "",
+      "EngineCylinders": "",
+      "ErrorCode": "0",
+      "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct"
+    }
+  ]
+}

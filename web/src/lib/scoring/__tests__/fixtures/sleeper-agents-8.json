@@ -1,0 +1,10 @@
+[
+  { "car": "2009 Pontiac G8 GT, gray",         "generation_id": 1, "price": 13000, "perf_score": 62, "quiet_score": 85, "rarity_score": 67 },
+  { "car": "2013 Ford Taurus SHO, silver",     "generation_id": 2, "price": 12000, "perf_score": 56, "quiet_score": 85, "rarity_score": 62 },
+  { "car": "2011 Lexus GS 350, gray",          "generation_id": 3, "price":  9000, "perf_score": 53, "quiet_score": 100, "rarity_score": 51 },
+  { "car": "2017 Volvo V60 Polestar, blue",    "generation_id": 4, "price": 25000, "perf_score": 66, "quiet_score": 50, "rarity_score": 97 },
+  { "car": "2006 Volvo V70 R, silver",         "generation_id": 5, "price":  8000, "perf_score": 51, "quiet_score": 70, "rarity_score": 91 },
+  { "car": "2021 Tesla Model 3 Performance, white", "generation_id": 6, "price": 24000, "perf_score": 76, "quiet_score": 100, "rarity_score": 18 },
+  { "car": "2018 Dodge Charger R/T, gray",     "generation_id": 7, "price": 17000, "perf_score": 62, "quiet_score": 85, "rarity_score": 22 },
+  { "car": "2016 Toyota Camry XSE V6, silver", "generation_id": 8, "price":  9000, "perf_score": 49, "quiet_score": 100, "rarity_score": 24 }
+]

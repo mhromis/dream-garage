@@ -1,0 +1,64 @@
+id,make_norm,base_model,decision,rows_selector,target_base_model,new_family,body_override,to_review,note,decided_by,decided_on
+1,AUDI,Allroad,split,"year 2001-2005",A6,no,,,"A6-based allroad",Max,2026-11-17
+1,AUDI,Allroad,split,"year 2013-2018",A4,no,,"years 2017-2018: possible duplicates of A4 allroad quattro rows","A4-based allroad; Allroad family dissolved",Max,2026-11-17
+2,AUDI,Q3,keep,,,,,,"EPA class change at new generation; quattro = drivetrain",Max,2026-11-17
+3,BMW,M,split,"model_raw starts M2 / M235i / M240i",2 Series,no,,,"M is a defining trim, never a family; M family dissolved",Max,2026-11-17
+3,BMW,M,split,"model_raw starts M3 / M340i",3 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw starts M4 (incl GTS, DTM) / M440i",4 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw starts M5 (incl Touring) / M550i",5 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw starts M6",6 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw starts M760i",7 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw starts M8 / M850i",8 Series,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw X5 M",X5,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw X6 M",X6,no,,,,Max,2026-11-17
+3,BMW,M,split,"model_raw M Coupe / M Roadster, years 2000-2001",Z3,no,,,,Max,2026-11-17
+4,BMW,X1,keep,,,,,,"sDrive/xDrive = drivetrain; M35i = trim",Max,2026-11-17
+5,BMW,X2,keep,,,,,,,Max,2026-11-17
+6,CHEVROLET,Trax,keep,,,,,,"FFV = fuel type",Max,2026-11-17
+7,CHRYSLER,PT Cruiser,keep,,,,,,"EPA SUV class never feeds catalog body",Max,2026-11-17
+8,FERRARI,Purosangue,keep,,,,suv,,"body override: suv (Max)",Max,2026-11-17
+9,FIAT,500,split,"model_raw 500 L",500 L,no,,,,Max,2026-11-17
+9,FIAT,500,split,"model_raw 500X AWD",500 X,no,,,"500, Abarth, Cabrio stay in 500; 500e stays its own family",Max,2026-11-17
+10,FORD,Mustang Mach-E,keep,,,,,,"never merge with Mustang",Max,2026-11-17
+11,FORD,Taurus,split,"model_raw starts Taurus X",Taurus X,yes,,,"renamed Freestyle; note in generation record; wagon stays in Taurus",Max,2026-11-17
+12,GENESIS,GV60,keep,,,,,,"wheel-size strings dropped from trims",Max,2026-11-17
+13,HONDA,CR-V,keep,,,,,,,Max,2026-11-17
+14,HONDA,HR-V,keep,,,,,,,Max,2026-11-17
+15,HYUNDAI,Ioniq 5,keep,,,,,,"N = special-trim candidate; 2023 missing from EPA (mid-run gap check)",Max,2026-11-17
+15,HYUNDAI,Ioniq 5,exclude_rows,"model_raw Ioniq 5 Robo taxi",,,,,"fleet vehicle, not buyable",Max,2026-11-17
+16,HYUNDAI,Venue,keep,,,,,,,Max,2026-11-17
+17,INFINITI,QX50,keep,,,,,,"two generations under one name; rule: same name = keep",Max,2026-11-17
+18,KIA,EV6,keep,,,,,,"GT = special-trim candidate",Max,2026-11-18
+19,KIA,Niro,keep,,,,,,"Electric / Plug-in = powertrain, not a model name",Max,2026-11-18
+20,LAMBORGHINI,Urus,keep,,,,,,"Performante = special-trim candidate",Max,2026-11-18
+21,LEXUS,RX,keep,,,,,,"numeric names are trims",Max,2026-11-18
+22,MAZDA,5,keep,,,,,,"vPIC exact-match test case",Max,2026-11-18
+23,MERCEDESBENZ,EQE,split,"model_raw contains (SUV)",EQE SUV,yes,,,,Max,2026-11-18
+24,MERCEDESBENZ,EQS,split,"model_raw contains (SUV) (incl Maybach EQS 680)",EQS SUV,yes,,,"Maybach = special-trim candidate",Max,2026-11-18
+25,MERCEDESBENZ,GLA-Class,keep,,,,,,"AMG GLA45 = special-trim candidate",Max,2026-11-18
+26,MERCEDESBENZ,GLB-Class,keep,,,,,,,Max,2026-11-18
+27,MERCEDESBENZ,GLC-Class,split,"model_raw contains Coupe or (coupe)",GLC Coupe,yes,suv,,"coupe-SUV rule",Max,2026-11-18
+27a,MERCEDESBENZ,GLE-Class,split,"model_raw contains Coupe or (coupe)",GLE Coupe,yes,suv,,"coupe-SUV rule (info tier family)",Max,2026-11-18
+27b,PORSCHE,Cayenne,split,"model_raw contains Coupe, except 'Cayenne / Cayenne Coupe'",Cayenne Coupe,yes,suv,"row 'Cayenne / Cayenne Coupe' covers both: stays in Cayenne, to review","coupe-SUV rule (info tier family)",Max,2026-11-18
+27c,LAND ROVER,Range Rover,keep,,,,,,"Range Rover SV Coupe is a two-door Range Rover trim, not a coupe-SUV",Max,2026-11-18
+28,MINI,Countryman,keep,,,,,,,Max,2026-11-18
+28a,MINI,Countryman,split,"model_raw contains Countryman Coupe (2013)",Paceman,no,,"possible duplicates of Paceman rows","early EPA name for the Paceman",Max,2026-11-18
+29,MINI,John Cooper Works,split,"JCW / John Cooper Works Hardtop, 2 Door, Convertible, Coupe, GP, GP-2",Cooper,no,,,"JCW is a defining trim, never a family; JCW family dissolved",Max,2026-11-18
+29,MINI,John Cooper Works,split,"JCW Countryman",Countryman,no,,,,Max,2026-11-18
+29,MINI,John Cooper Works,split,"John Cooper Works Clubman",Clubman,no,,,,Max,2026-11-18
+29,MINI,John Cooper Works,split,"model_raw exactly 'John Cooper Works' (2009-2013)",Cooper,no,,"bare name, body unknown",,Max,2026-11-18
+30,NISSAN,ARIYA,keep,,,,,,"e-4ORCE = AWD; battery kWh = variant field",Max,2026-11-18
+31,NISSAN,Kicks,keep,,,,,,"2025 overlap: Kicks Play = gen 1",Max,2026-11-18
+32,NISSAN,Murano,keep,,,,"convertible + suv (CrossCabriolet rows only)",,"CrossCabriolet counts as convertible and SUV; body model needs a second value or tag (Part 2)",Max,2026-11-18
+33,NISSAN,Rogue,keep,,,,,,"Rogue Sport is not a different model (Max); Rogue Select = overlap 2014-2015",Max,2026-11-18
+33a,NISSAN,Rogue Sport,merge,"all rows",Rogue,no,,,"merge assumed per Max's call on Rogue; confirm",Max,2026-11-18
+34,ROLLS-ROYCE,Cullinan,keep,,,,,,,Max,2026-11-18
+35,SUBARU,Legacy/Outback,split,"model_raw starts Legacy (no Outback in name)",Legacy,no,,,"Legacy/Outback family dissolved",Max,2026-11-18
+35,SUBARU,Legacy/Outback,split,"model_raw starts Outback",Outback,no,,,,Max,2026-11-18
+35,SUBARU,Legacy/Outback,split,"combined rows: '(incl. Outback)' and 'Legacy/Outback' (2002-2004)",Legacy,no,,"one EPA row covers both cars",,Max,2026-11-18
+35a,SUBARU,Impreza/Outback Sport,merge,"all rows",Impreza,no,,,"Outback Sport is an Impreza wagon trim",Max,2026-11-18
+36,TOYOTA,C-HR,keep,,,,,,"2023-2025 not sold (mark, don't flag as missing)",Max,2026-11-18
+37,VOLVO,V60,keep,,,,,,"Cross Country (CC, V60CC) = trim; Polestar = special-trim candidate",Max,2026-11-18
+1b,AUDI,Allroad,split,"year 2018",A4,no,,,"supersedes the to_review note on id 1; no overlap with A4 rows (Max/lead, 2026-11-18)",Max,2026-11-18
+28b,MINI,Countryman,split,"2013 Countryman Coupe rows",Paceman,no,,,"supersedes the to_review note on id 28a; name change (Paceman first EPA year); each row matches a 2014 Paceman on disp/cyl/t/drive/trans (Max/lead, 2026-11-18)",Max,2026-11-18
+29b,MINI,John Cooper Works,split,"model_raw exactly John Cooper Works (2009-2013)",Cooper,no,hatchback,,"supersedes the to_review note on id 29; body hatchback (hardtop); same Minicompact Cars class and 1.6T spec as Cooper/Cooper S hardtops (Max/lead, 2026-11-18)",Max,2026-11-18

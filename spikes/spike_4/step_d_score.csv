@@ -1,0 +1,76 @@
+id,year,make,model,trim,family,truth_hp,ai_hp,ai_err_pct,ai_bucket,ai_confidence,ai_trim,epa_hps,epa_err_pct,epa_bucket,source_classes,domain_overlap_flag
+1,2008,BMW,328i,328i,bmw_3series,230,230,0.0,within_2,medium,328i,230,0.0,within_2,aggregator;other;wikipedia,True
+2,2008,BMW,335i,335i,bmw_3series,300,300,0.0,within_2,medium,335i,300,0.0,within_2,aggregator;other;wikipedia,True
+3,2008,BMW,M3,M3,bmw_3series,414,414,0.0,within_2,medium,base,414,0.0,within_2,aggregator;other;wikipedia,True
+4,2013,BMW,328i,328i,bmw_3series,240,240,0.0,within_2,medium,328i,240;241,0.0,within_2,aggregator;other,False
+5,2013,BMW,335i,335i,bmw_3series,300,300,0.0,within_2,medium,335i,300,0.0,within_2,aggregator;other;wikipedia,True
+6,2016,BMW,M3,M3,bmw_3series,425,425,0.0,within_2,medium,M3,425,0.0,within_2,aggregator;other;wikipedia,True
+7,2020,BMW,330i,330i,bmw_3series,255,255,0.0,within_2,high,330i,255,0.0,within_2,aggregator;other,False
+8,2021,BMW,M340i,M340i,bmw_3series,382,382,0.0,within_2,medium,M340i xDrive,382,0.0,within_2,aggregator;other;wikipedia,True
+9,2021,BMW,M3,base (manual),bmw_3series,473,473,0.0,within_2,high,M3,,,no_epa,aggregator;other,False
+10,2012,Volkswagen,Golf,2.5L,vw_golf,170,170,0.0,within_2,medium,Golf,,,no_epa,aggregator;other;wikipedia,True
+11,2012,Volkswagen,GTI,base,vw_golf,200,200,0.0,within_2,medium,GTI,200,0.0,within_2,aggregator;other,False
+12,2012,Volkswagen,Golf R,base,vw_golf,256,256,0.0,within_2,high,R,256,0.0,within_2,aggregator;manufacturer;other,True
+13,2015,Volkswagen,Golf,1.8T (TSI),vw_golf,170,170,0.0,within_2,medium,S,150;170,0.0,within_2,aggregator;other,False
+14,2015,Volkswagen,GTI,S (no Performance Package),vw_golf,210,210,0.0,within_2,medium,S,211,0.48,within_2,aggregator;other;wikipedia,True
+15,2016,Volkswagen,GTI,w/ Performance Package,vw_golf,220,220,0.0,within_2,medium,S,211,4.09,within_5,aggregator;other,False
+16,2016,Volkswagen,Golf R,base,vw_golf,292,292,0.0,within_2,medium,Golf R,292,0.0,within_2,aggregator;other,False
+17,2022,Volkswagen,GTI,S,vw_golf,241,241,0.0,within_2,high,S,,,no_epa,aggregator;other;wikipedia,True
+18,2022,Volkswagen,Golf R,base,vw_golf,315,315,0.0,within_2,high,Golf R,315,0.0,within_2,aggregator;manufacturer;other,True
+19,2010,Ford,Mustang,V6,ford_mustang,210,210,0.0,within_2,medium,V6,202,3.81,within_5,aggregator;other,False
+20,2010,Ford,Mustang,GT,ford_mustang,315,315,0.0,within_2,medium,GT,315,0.0,within_2,aggregator;other;wikipedia,True
+21,2012,Ford,Mustang,Boss 302,ford_mustang,444,444,0.0,within_2,medium,Boss 302,400,9.91,off,aggregator;other;wikipedia,True
+22,2013,Ford,Shelby GT500,base,ford_mustang,662,662,0.0,within_2,medium,,,,no_epa,aggregator;other;wikipedia,True
+23,2015,Ford,Mustang,EcoBoost,ford_mustang,310,310,0.0,within_2,medium,EcoBoost,310,0.0,within_2,other;wikipedia,False
+24,2015,Ford,Mustang,GT,ford_mustang,435,435,0.0,within_2,medium,GT,420,3.45,within_5,aggregator;other;wikipedia,True
+25,2018,Ford,Mustang,GT,ford_mustang,460,460,0.0,within_2,medium,GT,460,0.0,within_2,aggregator;other;wikipedia,True
+26,2019,Ford,Mustang,Bullitt,ford_mustang,480,480,0.0,within_2,medium,Bullitt,460,4.17,within_5,aggregator;other;wikipedia,True
+27,2021,Ford,Mustang,Mach 1,ford_mustang,480,480,0.0,within_2,medium,Mach 1,460,4.17,within_5,aggregator;other;wikipedia,True
+28,2016,Ford,Shelby GT350,base,ford_mustang,526,526,0.0,within_2,medium,GT350,526,0.0,within_2,aggregator;other,False
+29,2020,Ford,Shelby GT500,base,ford_mustang,760,760,0.0,within_2,medium,GT500,526;760,0.0,within_2,aggregator;other;wikipedia,True
+30,2008,Honda,Civic,EX,honda_civic,140,140,0.0,within_2,medium,EX,113;140;197,0.0,within_2,aggregator;other;wikipedia,True
+31,2008,Honda,Civic,Si,honda_civic,197,140,28.93,off,low,LX,113;140;197,0.0,within_2,aggregator;other;wikipedia,True
+32,2017,Honda,Civic,Si,honda_civic,205,205,0.0,within_2,medium,Si,174;180;205,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+33,2017,Honda,Civic Type R,Touring,honda_civic,306,306,0.0,within_2,high,Touring,153;158;306,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+34,2023,Honda,Civic Type R,base,honda_civic,315,315,0.0,within_2,medium,Type R,158;315,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+35,2012,Subaru,Impreza WRX,base,subaru_wrx,265,265,0.0,within_2,medium,WRX,305,15.09,off,aggregator;other;wikipedia,True
+36,2012,Subaru,Impreza WRX STI,base,subaru_wrx,305,265,13.11,off,medium,WRX,305,0.0,within_2,aggregator;other;wikipedia,True
+37,2016,Subaru,WRX,base,subaru_wrx,268,268,0.0,within_2,high,Base,268,0.0,within_2,aggregator;other;wikipedia,True
+38,2016,Subaru,WRX STI,base,subaru_wrx,305,305,0.0,within_2,high,WRX STI,,,no_epa,aggregator;manufacturer;other;wikipedia,True
+39,2022,Subaru,WRX,base,subaru_wrx,271,271,0.0,within_2,high,WRX,271,0.0,within_2,aggregator;other;wikipedia,True
+40,2012,Chevrolet,Camaro,SS (1SS) 6-speed manual,chevy_camaro,426,426,0.0,within_2,medium,SS,400;420;550,1.41,within_2,aggregator;other;wikipedia,True
+41,2012,Chevrolet,Camaro,ZL1,chevy_camaro,580,580,0.0,within_2,medium,ZL1,400;420;550,5.17,off,aggregator;other;wikipedia,True
+42,2017,Chevrolet,Camaro,SS (1SS),chevy_camaro,455,455,0.0,within_2,high,SS,455;650,0.0,within_2,aggregator;other;wikipedia,True
+43,2017,Chevrolet,Camaro,SS 1LE,chevy_camaro,455,455,0.0,within_2,medium,SS,455;650,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+44,2017,Chevrolet,Camaro,ZL1,chevy_camaro,650,650,0.0,within_2,medium,ZL1,455;650,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+45,2008,Pontiac,G8,GT,breadth,361,361,0.0,within_2,medium,GT,360,0.28,within_2,manufacturer;other,False
+46,2009,Pontiac,G8,GXP,breadth,415,415,0.0,within_2,high,GXP,360,13.25,off,manufacturer;other,False
+47,2006,Porsche,Cayman,S,breadth,295,295,0.0,within_2,medium,Cayman S,295,0.0,within_2,aggregator;other;wikipedia,True
+48,2009,Porsche,Cayman,base,breadth,265,265,0.0,within_2,medium,Cayman,,,no_epa,aggregator;other,False
+49,1997,Lexus,LS 400,base,breadth,260,260,0.0,within_2,medium,LS 400,,,no_epa,aggregator;other;wikipedia,True
+50,2010,Ford,Taurus,SHO,breadth,365,365,0.0,within_2,medium,SHO,263;365,0.0,within_2,aggregator;other;wikipedia,True
+51,2004,Volvo,V70,R,breadth,300,300,0.0,within_2,medium,R,165;168;208;247;300,0.0,within_2,aggregator;other,False
+52,2013,Ford,Police Interceptor Sedan,3.5L EcoBoost AWD,breadth,365,365,0.0,within_2,medium,3.5L EcoBoost,,,no_epa,aggregator;other;wikipedia,True
+53,2013,Fiat,500,Abarth,breadth,160,160,0.0,within_2,high,Abarth,100;160,0.0,within_2,aggregator;manufacturer;other,True
+54,2015,Dodge,Charger,R/T,breadth,370,370,0.0,within_2,medium,R/T,359,2.97,within_5,aggregator;other;wikipedia,True
+55,2019,Toyota,Camry,XSE V6,breadth,301,301,0.0,within_2,high,XSE V6,301,0.0,within_2,aggregator;other;wikipedia,True
+56,2013,Lexus,GS 350,RWD,breadth,306,306,0.0,within_2,medium,Base,306,0.0,within_2,aggregator;other;wikipedia,True
+57,2004,Mazda,RX-8,6MT,breadth,238,238,0.0,within_2,high,Base,197;238,0.0,within_2,aggregator;other,False
+58,1993,Mazda,RX-7,base,breadth,255,255,0.0,within_2,medium,Touring,255,0.0,within_2,aggregator;other;wikipedia,True
+59,1990,Mazda,MX-5 Miata,base,breadth,116,105,9.48,off,medium,Base,105;116,0.0,within_2,aggregator;other;wikipedia,True
+60,2010,Toyota,Prius,(grade not specified),breadth,134,98,26.87,off,medium,,98,26.87,off,aggregator;other,False
+62,2019,Ford,F-150,Raptor,breadth,450,450,0.0,within_2,medium,Raptor,375;450,0.0,within_2,aggregator;manufacturer;other;wikipedia,True
+63,2009,Nissan,GT-R,base,breadth,480,480,0.0,within_2,medium,Base,480,0.0,within_2,aggregator;other,False
+64,2008,Dodge,Viper,SRT-10,breadth,600,600,0.0,within_2,medium,SRT10,560,6.67,off,aggregator;manufacturer;other;wikipedia,True
+66,2005,Lotus,Elise,base,breadth,190,190,0.0,within_2,medium,Base,190,0.0,within_2,aggregator;other;wikipedia,True
+67,2010,Mercedes-Benz,C300,Sport / Luxury (RWD),breadth,228,228,0.0,within_2,medium,C300,228,0.0,within_2,aggregator;other;wikipedia,True
+68,2010,Audi,S4,Premium Plus,breadth,333,333,0.0,within_2,medium,Premium Plus,333,0.0,within_2,aggregator;other,False
+69,2006,Chevrolet,Corvette,Z06,breadth,505,505,0.0,within_2,medium,Z06,505,0.0,within_2,aggregator;other;wikipedia,True
+70,2023,Genesis,G70,3.3T RWD,breadth,365,365,0.0,within_2,medium,3.3T,368,0.82,within_2,aggregator;other;wikipedia,True
+71,2023,Toyota,GR Supra,2.0,breadth,255,255,0.0,within_2,medium,2.0,,,no_epa,aggregator;manufacturer;other,True
+72,2008,Lexus,IS F,base,breadth,416,416,0.0,within_2,medium,IS F,416,0.0,within_2,aggregator;other,False
+73,2006,Mercedes-Benz,E55 AMG,base,breadth,469,469,0.0,within_2,medium,E55 AMG,493,5.12,off,aggregator;other;wikipedia,True
+74,2009,Ford,Crown Victoria Police Interceptor,P71,breadth,250,250,0.0,within_2,medium,Police Interceptor,250,0.0,within_2,aggregator;other;wikipedia,True
+75,2008,Jeep,Grand Cherokee,SRT8,breadth,420,420,0.0,within_2,medium,SRT8,425,1.19,within_2,aggregator;other;wikipedia,True
+76,1998,BMW,540i,540i / 540iA,breadth,282,282,0.0,within_2,medium,540i,282,0.0,within_2,aggregator;other;wikipedia,True
+77,2012,Chevrolet,Camaro,SS 6-speed automatic (L99),chevy_camaro,400,400,0.0,within_2,medium,2SS,400;420;550,0.0,within_2,aggregator;other;wikipedia,True

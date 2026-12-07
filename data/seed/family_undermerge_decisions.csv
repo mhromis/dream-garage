@@ -1,0 +1,331 @@
+id,make_norm,family,decision,target_make_norm,target_family,vpic_alias,note,decided_by,decided_on
+U1,PORSCHE,Carrera 2 911 GT3,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 Cabriolet,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 Cabriolet Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 Coupe,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 Coupe Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 S Cabriolet,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 2 S Coupe,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 Cabriolet,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 Cabriolet Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 Coupe,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S Cabriolet,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S Cabriolet Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S Coupe,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 S Targa,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Carrera 4 Targa,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,New 911 Carrera,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Targa,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 2 911 GT2,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 2 911 Gt2,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 Cab,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 Cab Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 S,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 Turbo,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo 4 911 Turbo Cab S,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo GT2,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U1,PORSCHE,Turbo Kit,merge,PORSCHE,911,,911 fragment; Kit = aero kit listing,Max,2026-11-18
+U2,PORSCHE,718,split,PORSCHE,Boxster,,rows named 718 Boxster* or 718 Spyder,Max,2026-11-18
+U2,PORSCHE,718,split,PORSCHE,Cayman,,rows named 718 Cayman* or 718 GT4 RS,Max,2026-11-18
+U3,PORSCHE,Carrera GT,keep,,,,"standalone supercar, not a 911",Max,2026-11-18
+U3,PORSCHE,918 Spyder,keep,,,918,,Max,2026-11-18
+U4,FERRARI,296 GTB,merge,FERRARI,296,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,296 GTB Spider,merge,FERRARI,296,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,296 GTS,merge,FERRARI,296,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,296 Speciale,merge,FERRARI,296,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,296 Speciale A,merge,FERRARI,296,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,360 Modena/Spider,merge,FERRARI,360,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,360 Modena/Spider/Challenge,merge,FERRARI,360,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,458 Italia,merge,FERRARI,458,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,458 Spider,merge,FERRARI,458,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,458 Speciale,merge,FERRARI,458,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,488 GTB,merge,FERRARI,488,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,488 Spider,merge,FERRARI,488,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,488 Pista,merge,FERRARI,488,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,488 Pista Spider,merge,FERRARI,488,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,550 Maranello,merge,FERRARI,550,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,550 Maranello/Barchetta,merge,FERRARI,550,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,575,keep,,,,,Max,2026-11-18
+U4,FERRARI,575 M Maranello,merge,FERRARI,575,,,Max,2026-11-18
+U4,FERRARI,575 M Maranello and Superamerica,merge,FERRARI,575,,,Max,2026-11-18
+U4,FERRARI,599 GTB,merge,FERRARI,599,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,599 GTB Fiorano,merge,FERRARI,599,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,599 GTO,merge,FERRARI,599,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,599 SA Aperta,merge,FERRARI,599,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,812 Superfast,merge,FERRARI,812,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,812 GTS,merge,FERRARI,812,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,812 Competizione,merge,FERRARI,812,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,F12,keep,,,,,Max,2026-11-18
+U4,FERRARI,F12 Berlinetta,merge,FERRARI,F12,,,Max,2026-11-18
+U4,FERRARI,F12 tdf,merge,FERRARI,F12,,,Max,2026-11-18
+U4,FERRARI,F8 Tributo,merge,FERRARI,F8,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,F8 Spider,merge,FERRARI,F8,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,SF90,keep,,,,,Max,2026-11-18
+U4,FERRARI,SF90 Spider,merge,FERRARI,SF90,,,Max,2026-11-18
+U4,FERRARI,SF90 Stradale,merge,FERRARI,SF90,,,Max,2026-11-18
+U4,FERRARI,SF90 Stradale Coupe,merge,FERRARI,SF90,,,Max,2026-11-18
+U4,FERRARI,Monza SP1,merge,FERRARI,Monza SP,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,Monza SP2,merge,FERRARI,Monza SP,,target family name may be new (rename),Max,2026-11-18
+U4,FERRARI,California,keep,,,,,Max,2026-11-18
+U4,FERRARI,California T,merge,FERRARI,California,,,Max,2026-11-18
+U5,FERRARI,456 MGT/MGA,keep,,,,,Max,2026-11-18
+U5,FERRARI,Enzo Ferrari,keep,,,,,Max,2026-11-18
+U5,FERRARI,LaFerrari,keep,,,,,Max,2026-11-18
+U5,FERRARI,612 Scaglietti,keep,,,,,Max,2026-11-18
+U5,FERRARI,FF,keep,,,,,Max,2026-11-18
+U5,FERRARI,GTC4Lusso,keep,,,,,Max,2026-11-18
+U5,FERRARI,Portofino,keep,,,,,Max,2026-11-18
+U5,FERRARI,Roma,keep,,,,,Max,2026-11-18
+U5,FERRARI,12Cilindri,keep,,,,,Max,2026-11-18
+U5,FERRARI,Amalfi,keep,,,,,Max,2026-11-18
+U5,FERRARI,F80,keep,,,,,Max,2026-11-18
+U5,FERRARI,Daytona SP3,keep,,,,,Max,2026-11-18
+U5,FERRARI,Purosangue,keep,,,,,Max,2026-11-18
+U5,FERRARI,F430,keep,,,,,Max,2026-11-18
+U5,FERRARI,F60 America,keep,,,,,Max,2026-11-18
+U6,FERRARI,F141,review,,,,"project code; Claude Code matches by year+engine with evidence, Max decides",Max,2026-11-18
+U6,FERRARI,F167 ABA,review,,,,"project code; Claude Code matches by year+engine with evidence, Max decides",Max,2026-11-18
+U6,FERRARI,F175 AHA,review,,,,"project code; Claude Code matches by year+engine with evidence, Max decides",Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,MP4-12C Coupe,merge,MCLAREN AUTOMOTIVE,MP4-12C,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,MP4-12C Spider,merge,MCLAREN AUTOMOTIVE,MP4-12C,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,650S Coupe,merge,MCLAREN AUTOMOTIVE,650S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,650S Spider,merge,MCLAREN AUTOMOTIVE,650S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,650S Can-Am,merge,MCLAREN AUTOMOTIVE,650S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,675LT Coupe,merge,MCLAREN AUTOMOTIVE,675LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,675LT Spider,merge,MCLAREN AUTOMOTIVE,675LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,MSO HS,merge,MCLAREN AUTOMOTIVE,675LT,,"MSO HS: lead rec, Max did not object",Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,570S Coupe,merge,MCLAREN AUTOMOTIVE,570S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,570S Spider,merge,MCLAREN AUTOMOTIVE,570S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,600LT Coupe,merge,MCLAREN AUTOMOTIVE,600LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,600LT Spider,merge,MCLAREN AUTOMOTIVE,600LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,720S Coupe,merge,MCLAREN AUTOMOTIVE,720S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,720S Spider,merge,MCLAREN AUTOMOTIVE,720S,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,765LT Coupe,merge,MCLAREN AUTOMOTIVE,765LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,765LT Spider,merge,MCLAREN AUTOMOTIVE,765LT,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,540C Coupe,merge,MCLAREN AUTOMOTIVE,540C,,target is new family name (rename),Max,2026-11-18
+U7,MCLAREN AUTOMOTIVE,620R Coupe,merge,MCLAREN AUTOMOTIVE,620R,,target is new family name (rename),Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,Artura,keep,,,,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,GT,keep,,,GTS,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,P1,keep,,,,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,Senna,keep,,,SENNA GTR,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,Elva,keep,,,,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,Speedtail,keep,,,,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,Sabre,keep,,,,,Max,2026-11-18
+U8,MCLAREN AUTOMOTIVE,570GT,keep,,,,,Max,2026-11-18
+U9,MERCEDESBENZ,CLE-Class,alias,,,CLE,,Max,2026-11-18
+U9,MERCEDESBENZ,EQB,alias,,,EQB-Class,,Max,2026-11-18
+U9,MERCEDESBENZ,EQE,alias,,,EQE-Class Sedan,,Max,2026-11-18
+U9,MERCEDESBENZ,EQE SUV,alias,,,EQE-Class SUV,,Max,2026-11-18
+U9,MERCEDESBENZ,EQS,alias,,,EQS-Class Sedan,,Max,2026-11-18
+U9,MERCEDESBENZ,EQS SUV,alias,,,EQS-Class SUV,,Max,2026-11-18
+U9,MERCEDESBENZ,SLR,alias,,,SLR McLaren,,Max,2026-11-18
+U9,MERCEDESBENZ,SLS AMG,alias,,,SLS-Class,,Max,2026-11-18
+U9,MERCEDESBENZ,B-Class Electric Drive,alias,,,B-Class,,Max,2026-11-18
+U10,MERCEDESBENZ,Maybach,merge,MERCEDESBENZ,S-Class,,Mercedes-Maybach S600/S650 = S-Class; Maybach is a defining trim,Max,2026-11-18
+U10,MERCEDESBENZ,Metris Cargo,merge,MERCEDESBENZ,Metris,,"target new family; exclude rows named ""US Postal""",Max,2026-11-18
+U10,MERCEDESBENZ,Metris Passenger,merge,MERCEDESBENZ,Metris,,,Max,2026-11-18
+U10,MERCEDESBENZ,GLC Coupe,keep,,,,Part 2: vPIC GLC-Class covers both; body picks family,Max,2026-11-18
+U10,MERCEDESBENZ,GLE Coupe,keep,,,,Part 2: vPIC GLE-Class covers both; body picks family,Max,2026-11-18
+U11,MAYBACH,Landaulet,keep,,,,,Max,2026-11-18
+U12,MAZDA,2,alias,,,Mazda2,,Max,2026-11-18
+U12,MAZDA,3,alias,,,Mazda3,,Max,2026-11-18
+U12,MAZDA,5,alias,,,Mazda5,,Max,2026-11-18
+U12,MAZDA,6,alias,,,Mazda6,,Max,2026-11-18
+U12,MAZDA,B Pickup,alias,,,B-Series,,Max,2026-11-18
+U12,MAZDA,Speed 3,merge,MAZDA,3,,,Max,2026-11-18
+U12,MAZDA,MX-5 Miata,merge,MAZDA,MX-5,,,Max,2026-11-18
+U12,MAZDA,Protege/Protege 5,merge,MAZDA,Protege,,,Max,2026-11-18
+U12,MAZDA,Protege/Protege MPS,merge,MAZDA,Protege,,,Max,2026-11-18
+U13,LEXUS,IS F,merge,LEXUS,IS,,,Max,2026-11-18
+U13,LEXUS,RC F,merge,LEXUS,RC,,,Max,2026-11-18
+U14,TOYOTA,Matrix,alias,,,Corolla Matrix,,Max,2026-11-18
+U14,TOYOTA,GR Supra,alias,,,Supra,,Max,2026-11-18
+U14,TOYOTA,Prius Prime,merge,TOYOTA,Prius,,,Max,2026-11-18
+U14,TOYOTA,RAV4 Prime,merge,TOYOTA,RAV4,,,Max,2026-11-18
+U14,TOYOTA,Prius c,keep,,,,different smaller car,Max,2026-11-18
+U15,AUDI,TT Coupe,merge,AUDI,TT,,,Max,2026-11-18
+U15,AUDI,TT Roadster,merge,AUDI,TT,,,Max,2026-11-18
+U15,AUDI,TTS,merge,AUDI,TT,,,Max,2026-11-18
+U15,AUDI,TTS Coupe,merge,AUDI,TT,,,Max,2026-11-18
+U15,AUDI,TT RS,merge,AUDI,TT,,,Max,2026-11-18
+U15,AUDI,R8 Spyder,merge,AUDI,R8,,,Max,2026-11-18
+U15,AUDI,RS 3,merge,AUDI,A3,,,Max,2026-11-18
+U15,AUDI,RS 5,merge,AUDI,A5,,,Max,2026-11-18
+U15,AUDI,RS 7,merge,AUDI,A7,,,Max,2026-11-18
+U15,AUDI,e-tron S,merge,AUDI,e-tron,,,Max,2026-11-18
+U15,AUDI,SQ8 e-tron,merge,AUDI,Q8 e-tron,,,Max,2026-11-18
+U15,AUDI,SQ6 e-tron,merge,AUDI,Q6 e-tron,,,Max,2026-11-18
+U15,AUDI,S6 e-tron,merge,AUDI,A6 e-tron,,,Max,2026-11-18
+U15,AUDI,S e-tron,merge,AUDI,e-tron GT,,,Max,2026-11-18
+U15,AUDI,RS e-tron,merge,AUDI,e-tron GT,,,Max,2026-11-18
+U15,AUDI,RS e-tron GT,merge,AUDI,e-tron GT,,,Max,2026-11-18
+U16,BENTLEY,Continental GT Convertible,merge,BENTLEY,Continental,,,Max,2026-11-18
+U16,BENTLEY,Continental Supersports,merge,BENTLEY,Continental,,,Max,2026-11-18
+U16,BENTLEY,Continental Supersports Convertible,merge,BENTLEY,Continental,,,Max,2026-11-18
+U16,BENTLEY,Continental Flying Spur,merge,BENTLEY,Flying Spur,,,Max,2026-11-18
+U17,BMW,ActiveHybrid X6,merge,BMW,X6,,,Max,2026-11-18
+U17,BMW ALPINA,7 Series,merge,BMW,7 Series,,Alpina B7 = 7 Series defining trim; make moves to BMW,Max,2026-11-18
+U17,BMW ALPINA,Roadster,merge,BMW,Z8,,Alpina Roadster V8 = Z8 trim; make moves to BMW,Max,2026-11-18
+U17,BMW,4 Series,check,,,,"uncovered: vPIC naming gap, report why",Max,2026-11-18
+U17,BMW,8 Series,check,,,,"uncovered: vPIC naming gap, report why",Max,2026-11-18
+U18,BUICK,Lacrosse/Allure,merge,BUICK,LaCrosse,,,Max,2026-11-18
+U19,CADILLAC,ATS-V,merge,CADILLAC,ATS,,,Max,2026-11-18
+U19,CADILLAC,CTS-V,merge,CADILLAC,CTS,,,Max,2026-11-18
+U19,CADILLAC,STS-V,merge,CADILLAC,STS,,,Max,2026-11-18
+U19,CADILLAC,XLR-V,merge,CADILLAC,XLR,,,Max,2026-11-18
+U20,CADILLAC,Armored DTS,exclude,,,,coachbuilt/fleet,Max,2026-11-18
+U20,CADILLAC,Armored Deville,exclude,,,,coachbuilt/fleet,Max,2026-11-18
+U20,CADILLAC,Funeral Coach/Hearse,exclude,,,,coachbuilt/fleet,Max,2026-11-18
+U20,CADILLAC,XTS Hearse,exclude,,,,coachbuilt/fleet,Max,2026-11-18
+U20,CADILLAC,XTS Limo,exclude,,,,coachbuilt/fleet,Max,2026-11-18
+U21,CHEVROLET,Express Cargo,merge,CHEVROLET,Express,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Express Passenger,merge,CHEVROLET,Express,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Astro Cargo,merge,CHEVROLET,Astro,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Astro Passenger,merge,CHEVROLET,Astro,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Van 1500,merge,CHEVROLET,Van,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Van 1500/2500,merge,CHEVROLET,Van,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,Van 15/25 Conversion,merge,CHEVROLET,Van,,target may be new family name,Max,2026-11-18
+U21,CHEVROLET,SSR Pickup,alias,,,,,Max,2026-11-18
+U21,CHEVROLET,Captiva,alias,,,,,Max,2026-11-18
+U21,CHEVROLET,Prizm,alias,,,,,Max,2026-11-18
+U21,CHEVROLET,Classic,alias,,,,,Max,2026-11-18
+U21,CHEVROLET,City Express Cargo Van,alias,,,,,Max,2026-11-18
+U21,CHEVROLET,Lumina/Monte Carlo,review,,,,"combined row covers two cars; stays in Lumina, flagged",Max,2026-11-18
+U22,GMC,Safari Cargo,merge,GMC,Safari,,target may be new family name,Max,2026-11-18
+U22,GMC,Safari Passenger,merge,GMC,Safari,,target may be new family name,Max,2026-11-18
+U22,GMC,Savana Cargo,merge,GMC,Savana,,target may be new family name,Max,2026-11-18
+U22,GMC,Savana Passenger,merge,GMC,Savana,,target may be new family name,Max,2026-11-18
+U23,CHRYSLER,300 SRT8,merge,CHRYSLER,300,,,Max,2026-11-18
+U23,CHRYSLER,Town and Country/Voyager/Grand Voyager,review,,,,"combined row; stays in Town and Country, flagged",Max,2026-11-18
+U23,CHRYSLER,Voyager/Town and Country,review,,,,"combined row; stays in Town and Country, flagged",Max,2026-11-18
+U24,DODGE,Neon/SRT-4/SX 2.0,merge,DODGE,Neon,,,Max,2026-11-18
+U24,DODGE,B1500 Van,merge,DODGE,Ram Van,,target new family name,Max,2026-11-18
+U24,DODGE,B2500 Van,merge,DODGE,Ram Van,,target new family name,Max,2026-11-18
+U24,DODGE,Ram Van 1500,merge,DODGE,Ram Van,,target new family name,Max,2026-11-18
+U24,DODGE,Ram Van 2500,merge,DODGE,Ram Van,,target new family name,Max,2026-11-18
+U24,DODGE,B1500 Wagon,merge,DODGE,Ram Wagon,,target new family name,Max,2026-11-18
+U24,DODGE,B2500 Wagon,merge,DODGE,Ram Wagon,,target new family name,Max,2026-11-18
+U24,DODGE,Ram Wagon 1500,merge,DODGE,Ram Wagon,,target new family name,Max,2026-11-18
+U24,DODGE,Ram Wagon 2500,merge,DODGE,Ram Wagon,,target new family name,Max,2026-11-18
+U24,DODGE,Dakota Pickup,alias,,,Dakota,,Max,2026-11-18
+U24,DODGE,Ram 1500 Pickup,alias,,,Ram 1500,Dodge->Ram brand change: lineage note for generations,Max,2026-11-18
+U25,FORD,E150 Club Wagon,merge,FORD,E150,,target may be new family name,Max,2026-11-18
+U25,FORD,E150 Econoline,merge,FORD,E150,,target may be new family name,Max,2026-11-18
+U25,FORD,E150 Van,merge,FORD,E150,,target may be new family name,Max,2026-11-18
+U25,FORD,E150 Wagon,merge,FORD,E150,,target may be new family name,Max,2026-11-18
+U25,FORD,E250 Econoline,merge,FORD,E250,,target may be new family name,Max,2026-11-18
+U25,FORD,E250 Van,merge,FORD,E250,,target may be new family name,Max,2026-11-18
+U25,FORD,E350 Van,merge,FORD,E350,,target may be new family name,Max,2026-11-18
+U25,FORD,E350 Wagon,merge,FORD,E350,,target may be new family name,Max,2026-11-18
+U25,FORD,F-150 Lightning,merge,FORD,F150,,powertrain rule,Max,2026-11-18
+U25,FORD,Transit T150 Wagon,alias,,,,,Max,2026-11-18
+U25,FORD,Th!nk,keep,,,,,Max,2026-11-18
+U25,FORD,Postal Vehicle,exclude,,,,fleet,Max,2026-11-18
+U26,HYUNDAI,Accent/Brio,merge,HYUNDAI,Accent,,,Max,2026-11-18
+U26,INFINITI,EX37,merge,INFINITI,EX35,,"same car, larger engine; QX50 lineage",Max,2026-11-18
+U27,ISUZU,i-280 Extended Cab,merge,ISUZU,i-Series,,target new family name,Max,2026-11-18
+U27,ISUZU,i-290 Extended Cab,merge,ISUZU,i-Series,,target new family name,Max,2026-11-18
+U27,ISUZU,i-350 Crew Cab,merge,ISUZU,i-Series,,target new family name,Max,2026-11-18
+U27,ISUZU,i-370 Crew Cab,merge,ISUZU,i-Series,,target new family name,Max,2026-11-18
+U27,ISUZU,i-370 Extended Cab,merge,ISUZU,i-Series,,target new family name,Max,2026-11-18
+U27,ISUZU,Hombre Pickup,alias,,,,,Max,2026-11-18
+U28,JAGUAR,XK8,merge,JAGUAR,XK,,,Max,2026-11-18
+U28,JAGUAR,XKR,merge,JAGUAR,XK,,,Max,2026-11-18
+U28,JAGUAR,XJR,merge,JAGUAR,XJ,,,Max,2026-11-18
+U28,JAGUAR,XJL,merge,JAGUAR,XJ,,,Max,2026-11-18
+U28,JAGUAR,Super V8,merge,JAGUAR,XJ,,,Max,2026-11-18
+U28,JAGUAR,Vdp,merge,JAGUAR,XJ,,,Max,2026-11-18
+U28,JAGUAR,S-type,merge,JAGUAR,S-Type,,,Max,2026-11-18
+U29,JEEP,Gladiator Pickup,merge,JEEP,Gladiator,,,Max,2026-11-18
+U29,JEEP,Liberty/Cherokee,merge,JEEP,Liberty,,,Max,2026-11-18
+U29,JEEP,Wrangler/TJ,merge,JEEP,Wrangler,,,Max,2026-11-18
+U30,KIA,Sephia/Spectra,review,,,,combined row; flagged,Max,2026-11-18
+U30,LOTUS,Elise/exige,merge,LOTUS,Elise/Exige,,,Max,2026-11-18
+U30,LOTUS,Elise/Exige,review,,,,combined name covers two cars; flagged,Max,2026-11-18
+U31,MASERATI,Coupe Cambiocorsa/Coupe GT,merge,MASERATI,Coupe,,target new family name,Max,2026-11-18
+U31,MASERATI,Coupe Cambiocorsa/GT/G-Sport,merge,MASERATI,Coupe,,target new family name,Max,2026-11-18
+U31,MASERATI,Coupe Cambiocorsa/coupe GT,merge,MASERATI,Coupe,,target new family name,Max,2026-11-18
+U31,MASERATI,Coupe and Gransport,merge,MASERATI,Coupe,,target new family name,Max,2026-11-18
+U31,MASERATI,Granturismo,merge,MASERATI,GranTurismo,,,Max,2026-11-18
+U31,MASERATI,GT2 Stradale,keep,,,,,Max,2026-11-18
+U32,NISSAN,370z,merge,NISSAN,370Z,,,Max,2026-11-18
+U32,NISSAN,LEAF,merge,NISSAN,Leaf,,,Max,2026-11-18
+U32,NISSAN,NV200 NYC Taxi,exclude,,,,fleet,Max,2026-11-18
+U32,NISSAN,NV200 Cargo Van,alias,,,NV200,,Max,2026-11-18
+U33,PAGANI,Huayra Coupe,merge,PAGANI,Huayra,,,Max,2026-11-18
+U33,ALFA ROMEO,Tonale eAWD,merge,ALFA ROMEO,Tonale,,,Max,2026-11-18
+U33,VOLVO,V70 XC,merge,VOLVO,XC70,,,Max,2026-11-18
+U34,RUF AUTOMOBILE,RUFTURBO12/CTR3/CTR2017,merge,RUF AUTOMOBILE,RUF TURBO 12/CTR3,,combined names; one flagged family,Max,2026-11-18
+U34,RUF AUTOMOBILE,T12/CTR3/CTR Anniversary,merge,RUF AUTOMOBILE,RUF TURBO 12/CTR3,,combined names; one flagged family,Max,2026-11-18
+U34,RUF AUTOMOBILE,TURBO12/CTR3/CTR ANNIVERSARY,merge,RUF AUTOMOBILE,RUF TURBO 12/CTR3,,combined names; one flagged family,Max,2026-11-18
+U34,VPG,MV-1,merge,MOBILITY VENTURES LLC,MV-1,,"same vehicle, earlier builder",Max,2026-11-18
+U35,LONDON TAXI,London Taxi,exclude,,,,fleet,Max,2026-11-18
+U36,ROUSH PERFORMANCE,F150,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,ROUSH PERFORMANCE,Mustang,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,ROUSH PERFORMANCE,Stage 3 Mustang,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,SALEEN PERFORMANCE,F150 Supercharged,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,SALEEN PERFORMANCE,S281 Family,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,SALEEN PERFORMANCE,S331 Family,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,SHELBY,Mustang GT,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,TECSTAR LP,Foose F150,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U36,STI,S209,exclude,,,,"tuner make; base-maker VIN; notable ones (Saleen S281, Roush Stage 3, STI S209) -> special-trim candidates under base model",Max,2026-11-18
+U37,ALFA ROMEO,Giulia,alias,,,,,Max,2026-11-18
+U37,LAND ROVER,Evoque,alias,,,,,Max,2026-11-18
+U37,LAND ROVER,Discovery Sport,alias,,,,,Max,2026-11-18
+U37,POLESTAR,1,alias,,,,,Max,2026-11-18
+U37,POLESTAR,2,alias,,,,,Max,2026-11-18
+U37,POLESTAR,3,alias,,,,,Max,2026-11-18
+U37,POLESTAR,4,alias,,,,,Max,2026-11-18
+U37,SAAB,9-2,alias,,,,,Max,2026-11-18
+U37,SAAB,9-4,alias,,,,,Max,2026-11-18
+U37,SAAB,9-7,alias,,,,,Max,2026-11-18
+U37,SATURN,SC,alias,,,,,Max,2026-11-18
+U37,SATURN,SW,alias,,,,,Max,2026-11-18
+U37,SUBARU,Tribeca,alias,,,,,Max,2026-11-18
+U37,PLYMOUTH,Voyager/Grand Voyager,alias,,,,,Max,2026-11-18
+U37,PONTIAC,Monterey,alias,,,,,Max,2026-11-18
+U37,MITSUBISHI,Nativa,alias,,,,,Max,2026-11-18
+U37,MITSUBISHI,Eclipse Sportback,alias,,,,,Max,2026-11-18
+U37,MITSUBISHI,Raider Pickup,alias,,,,,Max,2026-11-18
+U37,NISSAN,Z,alias,,,,,Max,2026-11-18
+U37,NISSAN,Hyper-Mini,alias,,,,,Max,2026-11-18
+U37,MINI,MiniE,alias,,,,,Max,2026-11-18
+U38,BUGATTI,Divo,keep,,,,,Max,2026-11-18
+U38,BUGATTI RIMAC,Nevera,keep,,,,,Max,2026-11-18
+U38,KOENIGSEGG,Agera RS,keep,,,,,Max,2026-11-18
+U38,LAMBORGHINI,Veneno,keep,,,,,Max,2026-11-18
+U38,MORGAN,Plus Eight,keep,,,,,Max,2026-11-18
+U38,QVALE,Detomaso Mangusta,keep,,,,,Max,2026-11-18
+U38,DAEWOO,Kalos,keep,,,,,Max,2026-11-18
+U38,DAEWOO,Lacetti,keep,,,,,Max,2026-11-18
+U38,DAEWOO,Magnus,keep,,,,,Max,2026-11-18
+U38,KANDI,K27,keep,,,,,Max,2026-11-18
+U38,MAHINDRA,TR40,keep,,,,,Max,2026-11-18
+U38,AZURE DYNAMICS,Transit Connect Electric Van/Wagon,keep,,,,,Max,2026-11-18
+U38,RAM,C/V,keep,,,,,Max,2026-11-18
+U6b,FERRARI,F141,merge,FERRARI,599,,"2006 rows match 2007 599 GTB: 5.9 L V12, same two transmissions; first EPA year of 599; supersedes U6 review (Max, 2026-11-18)",Max,2026-11-18
+U6c,FERRARI,F175 AHA,merge,FERRARI,Purosangue,,"2023 AM8 6.5 L V12; Purosangue first EPA year 2024 with AM8; supersedes U6 review (Max, 2026-11-18)",Max,2026-11-18
+U6d,FERRARI,F167 ABA,merge,FERRARI,12Cilindri,,"2025 AM8 6.5 L V12; 12Cilindri first EPA year 2026 with AM8; supersedes U6 review (Max, 2026-11-18)",Max,2026-11-18
+U39,AUDI,S3,merge,AUDI,A3,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,S4,merge,AUDI,A4,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,S5,merge,AUDI,A5,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,S6,merge,AUDI,A6,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,S7,merge,AUDI,A7,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,S8,merge,AUDI,A8,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,RS 4,merge,AUDI,A4,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,RS 6,merge,AUDI,A6,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,SQ5,merge,AUDI,Q5,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,SQ7,merge,AUDI,Q7,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,SQ8,merge,AUDI,Q8,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,SQ9,merge,AUDI,Q9,,M-rule (Max 2026-11-18),Max,2026-11-18
+U39,AUDI,RS Q8,merge,AUDI,Q8,,M-rule (Max 2026-11-18),Max,2026-11-18
+U40,AUDI,RS,split,AUDI,A3,,"rows named RS 3 or RS3",Max,2026-11-18
+U40,AUDI,RS,split,AUDI,A5,,rows named RS 5*,Max,2026-11-18
+U40,AUDI,RS,split,AUDI,A6,,rows named RS 6 Avant,Max,2026-11-18
+U40,AUDI,RS,split,AUDI,A7,,rows named RS 7,Max,2026-11-18
+U41,MERCEDESBENZ,AMG GT,keep,,,,"M-rule: AMG GT is its own model, not a sub-line (Max 2026-11-18)",Max,2026-11-18

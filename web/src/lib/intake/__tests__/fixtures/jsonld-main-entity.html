@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<title>Dealer with multiple inventory</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "mainEntity": { "@id": "https://example.com/listing/1M8GDM9AXKP042788" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Vehicle",
+      "@id": "https://example.com/listing/11111111111111111",
+      "vehicleIdentificationNumber": "11111111111111111",
+      "name": "Sidebar related car",
+      "offers": { "price": 9999, "priceCurrency": "USD" }
+    },
+    {
+      "@type": "Vehicle",
+      "@id": "https://example.com/listing/1M8GDM9AXKP042788",
+      "vehicleIdentificationNumber": "1M8GDM9AXKP042788",
+      "name": "Main listing",
+      "offers": { "price": "$24,999" }
+    }
+  ]
+}
+</script>
+</head>
+<body>Two Vehicle entities, one is the main entity. Chosen VIN should be the main one.</body>
+</html>

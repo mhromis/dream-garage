@@ -1,0 +1,78 @@
+id,year,make,model,trim,family,found,backbone_count,match_tier,hp_values,hp_spread,distinct_hp_count,single_hp,hp_in_set,hp_err_pct,hp_bucket,fp_hp,fp_err_pct,fp_bucket,weight_etw_minus_300,weight_err_lb,weight_inside,trim_map_count,trim_map_class,notes
+1,2008,BMW,328i,328i,bmw_3series,yes,2,exact,230,0,1,230,,0.0,within_2,230,0.0,within_2,3450,110,False,2,several,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+2,2008,BMW,335i,335i,bmw_3series,yes,2,exact,300,0,1,300,,0.0,within_2,300,0.0,within_2,3575,18,True,2,several,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+3,2008,BMW,M3,M3,bmw_3series,yes,2,exact,414,0,1,414,,0.0,within_2,414,0.0,within_2,3700,4,True,2,several,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+4,2013,BMW,328i,328i,bmw_3series,yes,2,exact,240;241,1,2,,True,0.0,in_set_within_2,240,0.0,within_2,3450,44,True,2,several,displ_matched|name_tier_exact|trans_drive_narrowed
+5,2013,BMW,335i,335i,bmw_3series,yes,2,exact,300,0,1,300,,0.0,within_2,300,0.0,within_2,3575,4,True,2,several,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+6,2016,BMW,M3,M3,bmw_3series,yes,2,exact,425,0,1,425,,0.0,within_2,425,0.0,within_2,3575,35,True,2,several,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+7,2020,BMW,330i,330i,bmw_3series,yes,1,exact,255,0,1,255,,0.0,within_2,255,0.0,within_2,3575,7,True,1,one,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+8,2021,BMW,M340i,M340i,bmw_3series,yes,1,exact,382,0,1,382,,0.0,within_2,382,0.0,within_2,3950,101,True,1,one,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+9,2021,BMW,M3,base (manual),bmw_3series,yes,1,,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,no_name_match
+10,2012,Volkswagen,Golf,2.5L,vw_golf,yes,2,exact,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,cyl_mismatch_all|name_tier_exact|no_engine_match
+11,2012,Volkswagen,GTI,base,vw_golf,yes,2,exact,200,0,1,200,,0.0,within_2,200,0.0,within_2,3075,38,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+12,2012,Volkswagen,Golf R,base,vw_golf,yes,1,exact,256,0,1,256,,0.0,within_2,256,0.0,within_2,3325,0,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+13,2015,Volkswagen,Golf,1.8T (TSI),vw_golf,yes,4,exact,150;170,20,2,,True,0.0,in_set_within_2,170,0.0,within_2,3200,177,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+14,2015,Volkswagen,GTI,S (no Performance Package),vw_golf,yes,2,exact,211,0,1,211,,0.48,within_2,211,0.48,within_2,3200,169,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+15,2016,Volkswagen,GTI,w/ Performance Package,vw_golf,yes,2,exact,211,0,1,211,,4.09,within_5,211,4.09,within_5,3200,114,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+16,2016,Volkswagen,Golf R,base,vw_golf,yes,2,exact,292,0,1,292,,0.0,within_2,292,0.0,within_2,3325,20,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+17,2022,Volkswagen,GTI,S,vw_golf,yes,2,,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,no_name_match
+18,2022,Volkswagen,Golf R,base,vw_golf,yes,2,exact,315,0,1,315,,0.0,within_2,315,0.0,within_2,3450,0,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+19,2010,Ford,Mustang,V6,ford_mustang,yes,2,exact,202,0,1,202,,3.81,within_5,202,3.81,within_5,3575,174,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+20,2010,Ford,Mustang,GT,ford_mustang,yes,2,exact,315,0,1,315,,0.0,within_2,315,0.0,within_2,3700,166,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+21,2012,Ford,Mustang,Boss 302,ford_mustang,yes,2,exact,400,0,1,400,,9.91,off,400,9.91,off,3700,69,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+22,2013,Ford,Shelby GT500,base,ford_mustang,no,0,,,0,0,,,,no_backbone,,,no_fp,,,,0,no_match,"no backbone row at (year, make, model)"
+23,2015,Ford,Mustang,EcoBoost,ford_mustang,yes,3,exact,310,0,1,310,,0.0,within_2,310,0.0,within_2,3700,168,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+24,2015,Ford,Mustang,GT,ford_mustang,yes,3,exact,420,0,1,420,,3.45,within_5,420,3.45,within_5,3950,245,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+25,2018,Ford,Mustang,GT,ford_mustang,yes,3,exact,460,0,1,460,,0.0,within_2,460,0.0,within_2,3950,245,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+26,2019,Ford,Mustang,Bullitt,ford_mustang,yes,4,exact,460,0,1,460,,4.17,within_5,460,4.17,within_5,3950,100,True,1,one,displ_matched|name_tier_exact|trans_drive_narrowed
+27,2021,Ford,Mustang,Mach 1,ford_mustang,yes,5,exact,460,0,1,460,,4.17,within_5,460,4.17,within_5,3950,37,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+28,2016,Ford,Shelby GT350,base,ford_mustang,yes,1,exact,526,0,1,526,,0.0,within_2,526,0.0,within_2,3700,60,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+29,2020,Ford,Shelby GT500,base,ford_mustang,yes,2,exact,526;760,234,2,,True,0.0,in_set_within_2,526,30.79,off,4200,17,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+30,2008,Honda,Civic,EX,honda_civic,yes,4,exact,113;140;197,84,3,,True,0.0,in_set_within_2,140,0.0,within_2,2825,19,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+31,2008,Honda,Civic,Si,honda_civic,yes,4,exact,113;140;197,84,3,,True,0.0,in_set_within_2,140,28.93,off,2825,61,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+32,2017,Honda,Civic,Si,honda_civic,yes,10,exact/token,174;180;205,31,3,,True,0.0,in_set_within_2,174,15.12,off,2950,61,True,2,several,displ_matched|name_tier_exact|name_tier_token|trans_drive_narrow_dropped|trans_drive_narrowed
+33,2017,Honda,Civic Type R,Touring,honda_civic,yes,5,exact/token,153;158;306,153,3,,True,0.0,in_set_within_2,158,48.37,off,2825,292,False,0,no_match,displ_matched|name_tier_exact|name_tier_token|trans_drive_narrowed
+34,2023,Honda,Civic Type R,base,honda_civic,yes,6,exact,158;315,157,2,,True,0.0,in_set_within_2,158,49.84,off,2950,238,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+35,2012,Subaru,Impreza WRX,base,subaru_wrx,yes,4,exact,305,0,1,305,,15.09,off,305,15.09,off,3450,242,False,0,no_match,displ_filter_dropped|displ_matched|name_tier_exact|no_engine_match|trans_drive_narrow_dropped
+36,2012,Subaru,Impreza WRX STI,base,subaru_wrx,yes,4,exact,305,0,1,305,,0.0,within_2,305,0.0,within_2,3450,66,True,0,no_match,displ_filter_dropped|displ_matched|name_tier_exact|no_engine_match|trans_drive_narrow_dropped
+37,2016,Subaru,WRX,base,subaru_wrx,yes,2,exact,268,0,1,268,,0.0,within_2,268,0.0,within_2,3450,181,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+38,2016,Subaru,WRX STI,base,subaru_wrx,yes,1,exact,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,displ_filter_dropped|name_tier_exact|no_engine_match
+39,2022,Subaru,WRX,base,subaru_wrx,yes,2,exact,271,0,1,271,,0.0,within_2,271,0.0,within_2,3450,153,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+40,2012,Chevrolet,Camaro,SS (1SS) 6-speed manual,chevy_camaro,yes,4,exact,400;420;550,150,3,,False,1.41,not_in_set_closest_within_2,420,1.41,within_2,4200,340,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+41,2012,Chevrolet,Camaro,ZL1,chevy_camaro,yes,4,exact,400;420;550,150,3,,False,5.17,not_in_set_closest_off,420,27.59,off,4200,80,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+42,2017,Chevrolet,Camaro,SS (1SS),chevy_camaro,yes,4,exact,455;650,195,2,,True,0.0,in_set_within_2,455,0.0,within_2,3950,190,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+43,2017,Chevrolet,Camaro,SS 1LE,chevy_camaro,yes,4,exact,455;650,195,2,,True,0.0,in_set_within_2,455,0.0,within_2,3950,203,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+44,2017,Chevrolet,Camaro,ZL1,chevy_camaro,yes,4,exact,455;650,195,2,,True,0.0,in_set_within_2,455,30.0,off,3950,67,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+45,2008,Pontiac,G8,GT,breadth,yes,1,exact,360,0,1,360,,0.28,within_2,360,0.28,within_2,3950,45,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+46,2009,Pontiac,G8,GXP,breadth,yes,2,exact,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,displ_filter_dropped|name_tier_exact|no_engine_match
+47,2006,Porsche,Cayman,S,breadth,yes,2,exact,295,0,1,295,,0.0,within_2,295,0.0,within_2,3200,224,False,2,several,displ_matched|name_tier_exact|trans_drive_narrowed
+48,2009,Porsche,Cayman,base,breadth,yes,2,,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,no_name_match
+49,1997,Lexus,LS 400,base,breadth,yes,1,,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,no_name_match
+50,2010,Ford,Taurus,SHO,breadth,yes,4,exact,263;365,102,2,,True,0.0,in_set_within_2,365,0.0,within_2,4200,24,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+51,2004,Volvo,V70,R,breadth,yes,6,exact/token,165;168;208;247;300,135,5,,True,0.0,in_set_within_2,208,30.67,off,3950,114,True,2,several,displ_matched|name_tier_exact|name_tier_token|trans_drive_narrow_dropped|trans_drive_narrowed
+52,2013,Ford,Police Interceptor Sedan,3.5L EcoBoost AWD,breadth,no,0,,,0,0,,,,no_backbone,,,no_fp,,,,0,no_match,"no backbone row at (year, make, model)"
+53,2013,Fiat,500,Abarth,breadth,yes,4,exact,100;160,60,2,,True,0.0,in_set_within_2,160,0.0,within_2,2450,62,True,1,one,displ_matched|name_tier_exact|trans_drive_narrowed
+54,2015,Dodge,Charger,R/T,breadth,yes,1,exact,359,0,1,359,,2.97,within_5,359,2.97,within_5,4450,186,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+55,2019,Toyota,Camry,XSE V6,breadth,yes,2,exact,301,0,1,301,,0.0,within_2,301,0.0,within_2,3575,3,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+56,2013,Lexus,GS 350,RWD,breadth,yes,1,exact,306,0,1,306,,0.0,within_2,306,0.0,within_2,3700,95,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+57,2004,Mazda,RX-8,6MT,breadth,yes,2,token,197;238,41,2,,True,0.0,in_set_within_2,197,17.23,off,3075,6,True,0,no_match,displ_matched|name_tier_token|trans_drive_narrowed
+58,1993,Mazda,RX-7,base,breadth,yes,2,exact,255,0,1,255,,0.0,within_2,255,0.0,within_2,2825,36,True,0,no_match,displ_matched|name_tier_exact|tcl_cyl_missing_only|trans_drive_narrowed
+59,1990,Mazda,MX-5 Miata,base,breadth,yes,2,exact,105;116,11,2,,True,0.0,in_set_within_2,105,9.48,off,2325,209,False,0,no_match,displ_matched|name_tier_exact|tcl_cyl_missing_only|trans_drive_narrowed
+60,2010,Toyota,Prius,(grade not specified),breadth,yes,1,exact,98,0,1,98,,26.87,off,98,26.87,off,3075,33,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+61,2021,Tesla,Model 3,Performance,breadth,yes,3,exact,256;265;393;430,174,4,,,,skip,,,no_fp,3950,300,False,1,one,name_tier_exact|trans_drive_narrowed
+62,2019,Ford,F-150,Raptor,breadth,yes,9,exact,375;450,75,2,,True,0.0,in_set_within_2,375,16.67,off,5200,325,False,1,one,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed
+63,2009,Nissan,GT-R,base,breadth,yes,1,exact,480,0,1,480,,0.0,within_2,480,0.0,within_2,3950,114,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+64,2008,Dodge,Viper,SRT-10,breadth,yes,2,exact/token,560,0,1,560,,6.67,off,560,6.67,off,3450,5,True,0,no_match,displ_matched|name_tier_exact|name_tier_token|trans_drive_narrowed
+65,2004,Ferrari,360,Challenge Stradale,breadth,yes,3,exact,394,0,1,,,,skip,394,,no_fp,,,,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+66,2005,Lotus,Elise,base,breadth,yes,1,token,190,0,1,190,,0.0,within_2,190,0.0,within_2,1950,25,True,0,no_match,displ_matched|name_tier_token|trans_drive_narrowed
+67,2010,Mercedes-Benz,C300,Sport / Luxury (RWD),breadth,yes,2,exact,228,0,1,228,,0.0,within_2,228,0.0,within_2,3575,15,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+68,2010,Audi,S4,Premium Plus,breadth,yes,2,exact,333,0,1,333,,0.0,within_2,333,0.0,within_2,4450,526,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+69,2006,Chevrolet,Corvette,Z06,breadth,yes,1,exact,505,0,1,505,,0.0,within_2,505,0.0,within_2,3200,70,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+70,2023,Genesis,G70,3.3T RWD,breadth,yes,2,exact,368,0,1,368,,0.82,within_2,368,0.82,within_2,3950,63,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped
+71,2023,Toyota,GR Supra,2.0,breadth,yes,1,,,0,0,,,,no_hp_data,,,no_fp,,,,0,no_match,no_name_match
+72,2008,Lexus,IS F,base,breadth,yes,1,exact,416,0,1,416,,0.0,within_2,416,0.0,within_2,3950,125,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+73,2006,Mercedes-Benz,E55 AMG,base,breadth,yes,1,exact,493,0,1,493,,5.12,off,493,5.12,off,4200,209,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+74,2009,Ford,Crown Victoria Police Interceptor,P71,breadth,yes,1,token,250,0,1,250,,0.0,within_2,250,0.0,within_2,,,,0,no_match,displ_matched|name_tier_token|trans_drive_narrowed
+75,2008,Jeep,Grand Cherokee,SRT8,breadth,yes,1,exact,425,0,1,425,,1.19,within_2,425,1.19,within_2,4950,131,True,0,no_match,displ_matched|name_tier_exact|trans_drive_narrowed
+76,1998,BMW,540i,540i / 540iA,breadth,yes,2,exact,282,0,1,282,,0.0,within_2,282,0.0,within_2,3700,48,True,0,no_match,displ_matched|name_tier_exact|tcl_cyl_missing_only|trans_drive_narrowed
+77,2012,Chevrolet,Camaro,SS 6-speed automatic (L99),chevy_camaro,yes,4,exact,400;420;550,150,3,,True,0.0,in_set_within_2,420,5.0,within_5,4200,298,False,0,no_match,displ_matched|name_tier_exact|trans_drive_narrow_dropped|trans_drive_narrowed

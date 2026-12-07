@@ -1,0 +1,24 @@
+{
+  "Count": 1,
+  "Message": "Results returned successfully",
+  "Results": [
+    {
+      "Make": "HONDA",
+      "Model": "Civic",
+      "ModelYear": "2018",
+      "Trim": "Type R",
+      "Series": "Type R Touring",
+      "BodyClass": "Hatchback/Liftback/Notchback",
+      "EngineModel": "K20C1",
+      "EngineConfiguration": "In-Line",
+      "EngineHP": "306",
+      "DriveType": "FWD/Front-Wheel Drive",
+      "TransmissionStyle": "Manual/Standard",
+      "TransmissionSpeeds": "6",
+      "DisplacementL": "2.0",
+      "EngineCylinders": "4",
+      "ErrorCode": "0",
+      "ErrorText": "0 - VIN decoded clean. Check Digit (9th position) is correct"
+    }
+  ]
+}

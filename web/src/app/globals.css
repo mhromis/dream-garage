@@ -1,0 +1,63 @@
+/* Dream Garage design tokens (D40). Livery stripe sets (--s1/--s2/--s3)
+   flip per <html data-livery="...">; everything else is constant. */
+
+@import "tailwindcss";
+
+:root {
+  --ground: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #0e1b33;
+  --ink-muted: #4a5870;
+  --ink-soft: #3a4760;
+  --stat: #eef1f6;
+  --meter-empty: #2a3b5c;
+  --gold: #f5c518;
+
+  /* Martini (default) */
+  --s1: #0a1f44;
+  --s2: #3b9bd8;
+  --s3: #d7262e;
+}
+
+:root[data-livery="m-stripe"] {
+  --s1: #2c8fd6;
+  --s2: #1d2f6f;
+  --s3: #e0261b;
+}
+
+:root[data-livery="le-mans-gt"] {
+  --s1: #0e1b33;
+  --s2: #1f5fbf;
+  --s3: #c8202a;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html, body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Reading-state stripe sweep (D40). Disabled for prefers-reduced-motion. */
+@keyframes dg-stripe-sweep {
+  0%   { transform: translateX(-40%) skewY(-6deg); }
+  100% { transform: translateX(40%) skewY(-6deg); }
+}
+.dg-stripe-sweep {
+  animation: dg-stripe-sweep 1.4s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-stripe-sweep { animation: none; }
+}

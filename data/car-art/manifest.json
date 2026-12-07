@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "id": "ford-mustang-s197-shelby-gt500-2007-2009",
+      "make": "Ford",
+      "model": "Mustang",
+      "generation": "s197",
+      "trim": "Shelby GT500",
+      "yearStart": 2007,
+      "yearEnd": 2009,
+      "color": "black",
+      "file": "ford-mustang-s197-shelby-gt500-primary.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2007%E2%80%932009_Ford_Mustang_Shelby_GT500_(S197),_black,_Golden_Super_Cruise_2026-06-06.jpg",
+      "author": "Xnatedawgx",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "honda-civic-fl5-type-r-2023-2026",
+      "make": "Honda",
+      "model": "Civic",
+      "generation": "FL5",
+      "trim": "Type R",
+      "yearStart": 2023,
+      "yearEnd": 2026,
+      "color": "white",
+      "file": "honda-civic-fl5-type-r-primary.jpg",
+      "alternates": [
+        "honda-civic-fl5-type-r-alt-1.jpg",
+        "honda-civic-fl5-type-r-alt-2.jpg",
+        "honda-civic-fl5-type-r-alt-3.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Honda_Civic_Type_R_FL5_in_Championship_White,_front_left,_06-30-2024.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "honda-s2000-ap1-2000-2003",
+      "make": "Honda",
+      "model": "S2000",
+      "generation": "AP1",
+      "yearStart": 2000,
+      "yearEnd": 2003,
+      "color": "silver",
+      "file": "honda-s2000-ap1-primary.jpg",
+      "alternates": [
+        "honda-s2000-ap1-alt-1.jpg",
+        "honda-s2000-ap1-alt-2.jpg",
+        "honda-s2000-ap1-alt-3.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_S2000_-_48385875036.jpg",
+      "author": "crash71100",
+      "license": "CC0"
+    }
+  ]
+}

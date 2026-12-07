@@ -1,0 +1,55 @@
+{
+  "prompt_id": "sleeper-agents",
+  "title": "Sleeper Agents",
+  "blurb": "Three cars your neighbor wouldn't look twice at, all secretly fast. $45k.",
+  "scoring_version": "v1",
+  "scoring_version_created_at": "2026-11-16",
+  "budget": 45000,
+  "slots": 3,
+  "opens_at": null,
+
+  "eligibility": {
+    "catalog_body_in": ["sedan", "wagon", "hatchback", "minivan"],
+    "year_min": null,
+    "year_max": null,
+    "required_tags": [],
+    "fuel_type_in": null
+  },
+
+  "attributes": [
+    { "id": "performance", "method": "curve",            "curve": "power_to_weight", "weight": 45, "direction": "normal", "role": "core" },
+    { "id": "quiet",       "method": "composite_quiet",                                "weight": 35, "direction": "normal", "role": "supporting" },
+    { "id": "rarity",      "method": "log_rarity",                                     "weight": 20, "direction": "normal", "role": "core" }
+  ],
+
+  "universal_overrides": { "reliability": 0 },
+
+  "combiner": "geometric",
+  "rarity_grain": "generation",
+
+  "coolness": {
+    "tier_points": { "Icon": 10, "Enthusiast": 40, "Interesting": 70, "Ordinary": 100 },
+    "list_mix": "cool_only"
+  },
+
+  "synergy": { "mechanic": "requirement", "rule": "three_different_generations" },
+  "garage_mode": "sum",
+
+  "log_bounds": {
+    "N_min": 30,
+    "N_max": 32119,
+    "N_max_source": "commonness_snapshots id=7, generation_id=6, as_of=2026-11-12"
+  },
+
+  "anchors": {
+    "power_to_weight": [[20, 0], [14, 45], [10, 70], [8, 83], [6, 95], [4, 100]],
+    "horsepower":      [[100, 0], [200, 40], [300, 65], [450, 85], [600, 95], [800, 100]],
+    "miles_per_year":  [[25000, 0], [15000, 40], [12000, 55], [8000, 75], [4000, 90], [1000, 100]]
+  },
+
+  "color_family_table": {
+    "gray": 100, "grey": 100, "silver": 100, "white": 100, "black": 100,
+    "blue": 60, "green": 60, "brown": 60, "beige": 60,
+    "red": 20, "yellow": 20, "orange": 20, "purple": 20
+  }
+}

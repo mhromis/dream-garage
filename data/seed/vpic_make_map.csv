@@ -1,0 +1,12 @@
+epa_make_norm,vpic_make_id,vpic_make_name,filter_type,filter_value,strip_prefix,note,decided_by,decided_on
+MCLAREN AUTOMOTIVE,2236,MCLAREN,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+INEOS AUTOMOTIVE,12360,INEOS,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+SALEEN PERFORMANCE,4355,SALEEN,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+RUF AUTOMOBILE,12550,RUF,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+CODA AUTOMOTIVE,1777,CODA,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+MOBILITY VENTURES LLC,2610,MOBILITY VENTURES,all,,,"vPIC Make_Name is a prefix of EPA make",Max,2026-11-18
+BUGATTI RIMAC,454,BUGATTI,all,,,"vPIC files its models under BUGATTI (Make_ID=454)",Max,2026-11-18
+BMW ALPINA,452,BMW,name_contains,Alpina,,"vPIC files Alpina models under BMW (Make_ID=452); filter 'Alpina' in Model_Name so the 260+ non-Alpina BMW models don't bloat the unmatched files for this 3-row EPA make",Max,2026-11-18
+SRT,476,DODGE,name_exact,Viper,,"Dodge Viper only; SRT was a Dodge sub-brand",Max,2026-11-18
+SCION,448,TOYOTA,name_prefix,Scion ,Scion ,"8 Toyota 'Scion ...' models (xA, xB, xD, tC, FR-S, iQ, iM, iA); strip 'Scion ' prefix for matching",Max,2026-11-18
+LONDON TAXI,,,none,,,"no vPIC mapping available; left for future review",Max,2026-11-18
