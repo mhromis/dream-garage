@@ -1,4 +1,6 @@
-// GET /api/car-image?year=&make=&model=&trim=&color=
+// GET /api/car-image?year=&make=&model=&trim=&color=&body=&variant=
+//   variant = catalog variant id; a carimage pin for it in the image
+//   manifest (carimagePins) picks the carimage vehicle directly.
 //   200 image/webp with X-DG-Image-Source: carimage and
 //       X-DG-Image-Confidence: high|medium, Cache-Control: private,
 //       max-age=86400. Body is the render bytes, never written to
@@ -9,8 +11,14 @@
 
 import { NextResponse } from "next/server";
 import { runPipeline } from "@/lib/carimage/orchestrator";
+import { findCarimagePin, readManifest } from "@/lib/images/manifest";
 
 const BAD_INPUT_STATUS = 400;
+
+// "62" -> 62; anything but a plain positive integer -> null.
+export function parseVariantId(s: string | null): number | null {
+  return s && /^[0-9]+$/.test(s) ? Number(s) : null;
+}
 const SILHOUETTE_STATUS: Record<string, number> = {
   disabled: 503,
   no_match: 404,
@@ -21,6 +29,7 @@ const SILHOUETTE_STATUS: Record<string, number> = {
   rate_limited: 429,
   timeout: 504,
   fetch_failed: 502,
+  body_mismatch: 404,
 };
 
 function bad(reason: string, status = BAD_INPUT_STATUS) {
@@ -37,15 +46,21 @@ export async function GET(req: Request) {
   const model = url.searchParams.get("model") ?? "";
   const trim = url.searchParams.get("trim");
   const color = url.searchParams.get("color");
+  const body = url.searchParams.get("body");
 
   const year = yearStr ? Number(yearStr) : NaN;
   if (!Number.isFinite(year) || year < 1900 || year > 2100) return bad("invalid_year");
   if (!make.trim() || !model.trim()) return bad("invalid_make_model");
 
+  const variantId = parseVariantId(url.searchParams.get("variant"));
+  const pin = variantId != null ? findCarimagePin(await readManifest(), variantId) : null;
+
   const outcome = await runPipeline({
     year, make: make.trim(), model: model.trim(),
     trim: trim?.trim() || null,
     color: color?.trim() || null,
+    body: body?.trim() || null,
+    pin: pin ? { make: pin.make, model: pin.model, year: pin.year, view: pin.view, resolution: pin.resolution } : null,
   });
 
   if (outcome.kind === "silhouette") {

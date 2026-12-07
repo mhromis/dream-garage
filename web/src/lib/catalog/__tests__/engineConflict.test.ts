@@ -87,6 +87,11 @@ describe("resolveEngine (D57)", () => {
     expect(r.conflict).toBe(true);
   });
 
+  it("rounds displacement to the stored numeric(4,2) precision (W8: 3.999 -> 4)", () => {
+    expect(resolveEngine({ cylinders: 8, displacementL: 3.999 }, null, true).displacementL).toBe(4);
+    expect(resolveEngine({ cylinders: 8, displacementL: 4.6 }, { cylinders: 8, displacementL: 5.967 }, true).displacementL).toBe(5.97);
+  });
+
   it("no EPA at all -> keeps vPIC values, no conflict", () => {
     const r = resolveEngine(
       { cylinders: 6, displacementL: 3.6 }, null, true,

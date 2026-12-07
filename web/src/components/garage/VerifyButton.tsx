@@ -74,7 +74,9 @@ export function VerifyButton({ car, onPatch }: { car: Car; onPatch: (patch: Pric
         return;
       }
       onPatch(data.patch as PricePatch);
-      setMessage(data.listingInactive ? "listing inactive" : data.cached ? "verified (cached)" : "verified");
+      // Success shows on the card's single Verify status label; only an
+      // inactive listing (still a result, not a status) gets a note.
+      setMessage(data.listingInactive ? "listing inactive" : null);
       // Refresh status after a live call.
       if (!data.cached) {
         cachedStatus = null;

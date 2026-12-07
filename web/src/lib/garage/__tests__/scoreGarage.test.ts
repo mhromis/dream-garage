@@ -1,3 +1,4 @@
+import { summarize } from "../format";
 import { describe, expect, it } from "vitest";
 import { orchestrateGarageScore } from "../scoreGarage";
 import type { PromptConfig } from "../../scoring/config";
@@ -202,5 +203,34 @@ describe("orchestrateGarageScore", () => {
     expect(r.cars.filter((c) => c != null && c.ineligible_reason === "not_in_catalog").length).toBe(3);
     expect(r.valid).toBe(false);
     expect(r.invalid_reason).toBe("not_in_catalog");
+  });
+});
+
+describe("orchestrateGarageScore: budget sums the price each card shows", () => {
+  // Today's garage: three catalog hits, no page price, Verify prices
+  // only (one of them stale, so not priceVerified). Was $0.
+  function verifyOnly(gid: number, vid: number, verified: number, fresh: boolean): Slot {
+    const s = filled(gid, vid) as Extract<Slot, { kind: "filled" }>;
+    s.car = {
+      ...s.car,
+      price: { value: null, source: "none", verified: false },
+      verifiedPrice: { value: verified, source: "marketcheck_active", verified: false },
+      priceVerified: fresh,
+    };
+    return s;
+  }
+
+  it("verified-only hits count their Verify price; spent matches summarize()", async () => {
+    const slots: Slot[] = [verifyOnly(1, 11, 11990, true), verifyOnly(2, 21, 38171, true), verifyOnly(3, 31, 12540, false)];
+    const r = await orchestrateGarageScore(slots, "2026-11-16", storeOf({}), () => CFG, "test", NOW);
+    expect(r.budget.spent).toBe(11990 + 38171 + 12540);
+    expect(r.budget.spent).toBe(summarize({ budget: null, slots }).overallTotal);
+  });
+
+  it("a page price wins over a Verify price, for hits and misses alike", async () => {
+    const hit = filled(1, 11, 20000) as Extract<Slot, { kind: "filled" }>;
+    hit.car = { ...hit.car, verifiedPrice: { value: 19000, source: "marketcheck_active", verified: false } };
+    const r = await orchestrateGarageScore([hit, null, null], "2026-11-16", storeOf({}), () => CFG, "test", NOW);
+    expect(r.budget.spent).toBe(20000);
   });
 });

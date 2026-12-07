@@ -134,6 +134,11 @@ describe("classifyBlock", () => {
     expect(classifyBlock(200, html, false)).toEqual({ blocked: true, suspectedBlock: false });
   });
 
+  it("hard-blocks an Akamai block page served as 200", () => {
+    const html = fx("blocked-akamai.html");
+    expect(classifyBlock(200, html, false)).toEqual({ blocked: true, suspectedBlock: false });
+  });
+
   it("marks suspected (not blocked) when challenge markers appear but data was extracted", () => {
     const html = fx("blocked-cargurus.html");
     expect(classifyBlock(200, html, true)).toEqual({ blocked: false, suspectedBlock: true });

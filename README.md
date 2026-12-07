@@ -1,8 +1,10 @@
 # Dream Garage
 
-A game for car people. Each challenge sets a budget and a theme ("Sleeper Agents: $45,000, three cars that are faster than they look"). Players build a garage from **real, live used-car listings** they find on the sites they already use, paste a link or VIN, and the game fills in every fact and scores the garage. The player never types a spec or a price.
+A game for car people. Each challenge sets a budget and a theme ("Sleeper Agents: $65,000, three cars that are faster than they look"). Players build a garage from **real, live used-car listings** they find on the sites they already use, paste a link or VIN, and the game fills in every fact and scores the garage. The player never types a spec or a price.
 
 **Status: work in progress, shared for review.** The app runs locally end to end for one challenge. The current work is a prebuilt car catalog seeded from public EPA and NHTSA data. All rights reserved; not licensed for reuse.
+
+![A scored garage for the Sleeper Agents challenge](docs/design/screenshot-sleeper-agents.png)
 
 ---
 

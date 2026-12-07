@@ -134,3 +134,29 @@ describe("masked logging", () => {
     expect(printed).not.toContain("Bearer");
   });
 });
+
+describe("fetchRender size", () => {
+  beforeEach(() => { process.env.CARIMAGE_API_KEY = "test-key-NEVER-LEAK"; });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+  function sentUrl(): URL {
+    const f = globalThis.fetch as unknown as ReturnType<typeof vi.fn>;
+    return new URL(String(f.mock.calls[0][0]));
+  }
+
+  it("resolution=2k is sent and w is not (carimage lets w override resolution)", async () => {
+    mockFetchOnce({ status: 200, headers: { "content-type": "image/webp" } });
+    await fetchRender({ makeSlug: "pontiac", modelSlug: "g8", year: 2010, view: "front-3-4", resolution: "2k" });
+    const u = sentUrl();
+    expect(u.searchParams.get("resolution")).toBe("2k");
+    expect(u.searchParams.has("w")).toBe(false);
+  });
+
+  it("default stays w=800 with no resolution", async () => {
+    mockFetchOnce({ status: 200, headers: { "content-type": "image/webp" } });
+    await fetchRender({ makeSlug: "pontiac", modelSlug: "g8", year: 2009, view: "front-3-4" });
+    const u = sentUrl();
+    expect(u.searchParams.get("w")).toBe("800");
+    expect(u.searchParams.has("resolution")).toBe(false);
+  });
+});

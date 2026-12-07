@@ -68,6 +68,16 @@ function trimStartsWithFamily(trim: string, family: string): boolean {
   return norm(trim).startsWith(norm(family));
 }
 
+// "{model} {trim}" for the card title: model_family plus the effective
+// trim, family dropped when the trim already starts with it (same rule
+// as displayName). The generation and phase go in chips instead.
+export function modelTrimName(generation: CatalogGeneration, variant: CatalogVariant): string {
+  const family = (generation.model_family || "").trim();
+  const trim = (effectiveTrim(variant) || "").trim();
+  const familyPart = family && !trimStartsWithFamily(trim, family) ? family : "";
+  return [familyPart, trim].filter((p) => p.length > 0).join(" ");
+}
+
 export function displayName(
   generation: CatalogGeneration,
   variant: CatalogVariant,

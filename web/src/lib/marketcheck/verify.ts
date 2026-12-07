@@ -43,6 +43,7 @@ function toMarketcheckRecord(l: NormalizedListing, endpoint: VerifyEndpoint): Ma
     dealerName: l.dealerName,
     listingUrl: l.listingUrl,
     sourceHost: l.sourceHost,
+    exteriorColor: l.exteriorColor,
     endpoint,
   };
 }

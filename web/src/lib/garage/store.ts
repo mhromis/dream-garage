@@ -1,5 +1,6 @@
 // Client-side garage store. Loads from /api/garage once on mount,
-// debounces writes (500ms) back to /api/garage via PUT. UI-only slot
+// debounces writes (500ms) back to /api/garage via PUT, only when the
+// persisted state actually changed (autosave.ts). UI-only slot
 // states (loading / needsVin / error) live only in the component tree,
 // never in this persisted state.
 
@@ -10,6 +11,7 @@ import type { Car } from "../car/types";
 import type { GarageState, FilledSlot } from "./types";
 import { emptyGarage, isFilled } from "./types";
 import { collectExistingVins } from "./format";
+import { createAutosaver, type Autosaver } from "./autosave";
 
 export interface IntakeApiResponse {
   car?: Car;
@@ -25,7 +27,7 @@ export function useGarage() {
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string>("");
   const [scoringError, setScoringError] = useState<string | null>(null);
-  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saver = useRef<Autosaver | null>(null);
 
   // Initial load.
   useEffect(() => {
@@ -37,6 +39,7 @@ export function useGarage() {
         const parsed = await r.json() as GarageState;
         if (!cancelled) {
           setState(parsed);
+          autosaver().markSaved(parsed);
           setLoaded(true);
         }
       } catch (e) {
@@ -49,41 +52,50 @@ export function useGarage() {
     return () => { cancelled = true; };
   }, []);
 
-  // Debounced save on every state change after initial load. The PUT
-  // response includes the fresh breakdown (computed server-side), which
-  // we merge back so the UI shows scores without another round-trip.
+  // The saver PUTs the state; the response carries the fresh breakdown
+  // (computed server-side), merged back so the UI shows scores without
+  // another round-trip. The merge does not change the save key, so it
+  // does not trigger another save.
+  function autosaver(): Autosaver {
+    if (!saver.current) {
+      saver.current = createAutosaver(async (s) => {
+        try {
+          const r = await fetch("/api/garage", {
+            method: "PUT",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ ...s, breakdown: null }),
+          });
+          const body = await r.json().catch(() => null);
+          if (!r.ok) {
+            const err = (body && typeof body === "object" && "scoring_error" in body
+              ? String((body as { scoring_error: unknown }).scoring_error)
+              : `http ${r.status}`);
+            // Keep the previous breakdown; surface the error so the UI
+            // shows "scoring failed: <msg>" instead of flipping to
+            // "no challenge yet".
+            setScoringError(err);
+            return false;
+          }
+          setScoringError(null);
+          if (body && "breakdown" in body) {
+            setState((cur) => ({ ...cur, breakdown: (body as { breakdown: GarageState["breakdown"] }).breakdown }));
+          }
+          return true;
+        } catch (e) {
+          setScoringError((e as Error).message || "network_error");
+          return false;
+        }
+      }, DEBOUNCE_MS);
+    }
+    return saver.current;
+  }
+
   useEffect(() => {
     if (!loaded) return;
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => {
-      fetch("/api/garage", {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...state, breakdown: null }),
-      }).then(async (r) => {
-        const body = await r.json().catch(() => null);
-        if (!r.ok) {
-          const err = (body && typeof body === "object" && "scoring_error" in body
-            ? String((body as { scoring_error: unknown }).scoring_error)
-            : `http ${r.status}`);
-          // Keep the previous breakdown; surface the error so the UI
-          // shows "scoring failed: <msg>" instead of flipping to
-          // "no challenge yet".
-          setScoringError(err);
-          return;
-        }
-        setScoringError(null);
-        if (body && "breakdown" in body) {
-          setState((s) => ({ ...s, breakdown: (body as { breakdown: GarageState["breakdown"] }).breakdown }));
-        }
-      }).catch((e) => {
-        setScoringError((e as Error).message || "network_error");
-      });
-    }, DEBOUNCE_MS);
-    return () => {
-      if (saveTimer.current) clearTimeout(saveTimer.current);
-    };
-  }, [state, loaded]);
+    autosaver().schedule(state);
+  });
+
+  useEffect(() => () => saver.current?.cancel(), []);
 
   const setBudget = useCallback((n: number | null) => {
     setState((s) => ({ ...s, budget: n }));

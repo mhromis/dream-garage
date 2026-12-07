@@ -120,3 +120,14 @@ describe("toScoreCarInput", () => {
     expect(si.definingTrim).toBe(false);
   });
 });
+
+describe("toScoreCarInput price", () => {
+  it("no page price -> uses the Verify price (G8: page had none, Verify $38,171)", () => {
+    const car = baseCar({ price: { value: null, source: "none", verified: false }, verifiedPrice: { value: 38171, source: "marketcheck_active", verified: false } });
+    expect(toScoreCarInput({ car, variant: baseVariant(), generationId: 10, commonness: null, now: NOW }).price).toBe(38171);
+  });
+  it("page price wins", () => {
+    const car = baseCar({ price: { value: 28000, source: "page", verified: false }, verifiedPrice: { value: 27000, source: "marketcheck_active", verified: false } });
+    expect(toScoreCarInput({ car, variant: baseVariant(), generationId: 10, commonness: null, now: NOW }).price).toBe(28000);
+  });
+});

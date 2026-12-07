@@ -102,9 +102,9 @@ describe("scoreCar: breakdown shape", () => {
 
 describe("scoreGarage: budget hard ceiling (D47)", () => {
   it("sum of prices > fixture budget -> invalid over_budget with overage", () => {
-    // Total $50k vs the Sleeper Agents $45k budget → $5k overage.
-    const a = baseCar({ generation_id: 1, price: 25000 });
-    const b = baseCar({ generation_id: 2, price: 15000 });
+    // Total $70k vs the Sleeper Agents $65k budget (D67) → $5k overage.
+    const a = baseCar({ generation_id: 1, price: 35000 });
+    const b = baseCar({ generation_id: 2, price: 25000 });
     const c = baseCar({ generation_id: 3, price: 10000 });
     const r = scoreGarage([a, b, c], CFG);
     expect(r.valid).toBe(false);

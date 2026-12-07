@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { garageHeaderLines } from "../GarageHeader";
+import { budgetLine, garageHeaderLines } from "../GarageHeader";
 import type { SlotScoredBreakdown } from "@/lib/garage/scoreGarage";
 
 function bd(over: Partial<SlotScoredBreakdown> = {}): SlotScoredBreakdown {
@@ -96,5 +96,32 @@ describe("garageHeaderLines", () => {
     expect(r.totalLabel).toBe("—");
     expect(r.totalReason).toContain("1 of 3");
     expect(r.verifiedNote).toContain("price unverified");
+  });
+});
+
+describe("budget meter text", () => {
+  const CH = { prompt_id: "sleeper-agents", scoring_version: "v1", opens_at: "2026-12-07" };
+
+  it("under budget: normal tone, '$62,701 of $65,000 · $2,299 left'", () => {
+    const r = garageHeaderLines({
+      challenge: CH, anyUnverifiedPrice: false,
+      breakdown: bd({ budget: { spent: 62701, limit: 65000, over: false } }),
+    });
+    expect(r.budget).toBe("$62,701 of $65,000 · $2,299 left");
+    expect(r.budgetOver).toBe(false);
+  });
+
+  it("over budget: red tone, 'over by $X' with a positive X", () => {
+    const r = garageHeaderLines({
+      challenge: CH, anyUnverifiedPrice: false,
+      breakdown: bd({ valid: false, invalid_reason: "over_budget:5000", budget: { spent: 70000, limit: 65000, over: true } }),
+    });
+    expect(r.budget).toBe("$70,000 of $65,000 · over by $5,000");
+    expect(r.budgetOver).toBe(true);
+    expect(r.budget).not.toMatch(/-$|$-/);
+  });
+
+  it("exactly at the limit is not over", () => {
+    expect(budgetLine(65000, 65000, false)).toBe("$65,000 of $65,000 · $0 left");
   });
 });

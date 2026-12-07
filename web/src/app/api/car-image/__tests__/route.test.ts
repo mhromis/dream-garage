@@ -78,3 +78,28 @@ describe("GET /api/car-image", () => {
     expect(src).not.toMatch(/writeFile|createWriteStream/);
   });
 });
+
+describe("GET /api/car-image carimage pin (variant=)", () => {
+  beforeEach(() => {
+    mockedRun.mockReset();
+    mockedRun.mockResolvedValue({ kind: "silhouette", reason: "no_match" });
+  });
+
+  it("parseVariantId accepts plain integers only", async () => {
+    const { parseVariantId } = await import("../route");
+    expect(parseVariantId("62")).toBe(62);
+    expect(parseVariantId(null)).toBeNull();
+    expect(parseVariantId("6x")).toBeNull();
+    expect(parseVariantId("-1")).toBeNull();
+  });
+
+  it("variant 62 passes the committed Passat wagon pin to the pipeline", async () => {
+    await GET(req({ year: "2003", make: "VOLKSWAGEN", model: "Passat", body: "Wagon", variant: "62" }));
+    expect(mockedRun.mock.calls[0][0].pin).toEqual({ make: "volkswagen", model: "passat-variant", year: 2001, view: "front-3-4", resolution: undefined });
+  });
+
+  it("another variant gets no pin", async () => {
+    await GET(req({ year: "2003", make: "VOLKSWAGEN", model: "Passat", body: "Wagon", variant: "63" }));
+    expect(mockedRun.mock.calls[0][0].pin).toBeNull();
+  });
+});

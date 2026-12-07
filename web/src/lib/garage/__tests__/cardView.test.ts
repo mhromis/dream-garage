@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toCardView } from "../cardView";
+import { labelIneligible, toCardView } from "../cardView";
 import type { Car, Field } from "../../car/types";
 
 function f<T>(value: T | null, source = "nhtsa_vpic", verified = false, uncertain?: boolean): Field<T> {
@@ -77,7 +77,74 @@ describe("toCardView", () => {
     const v = toCardView(CAR);
     expect(v.lookup).toEqual({
       year: 2008, make: "FORD", model: "Mustang", trim: "Shelby GT500",
-      color: "Black", bodyStyle: "Coupe",
+      color: "Black", bodyStyle: "Coupe", variantId: null,
     });
+  });
+});
+
+describe("toCardView price (effective price)", () => {
+  it("page price wins and is labeled by priceVerified", () => {
+    const v = toCardView(CAR);
+    expect(v.price).toEqual({ text: "$47,030", from: "page", label: "unverified" });
+  });
+
+  it("no page price + fresh Verify price -> shows the Verify price, labeled verified", () => {
+    const v = toCardView({
+      ...CAR, price: f<number>(null, "none"), priceVerified: true,
+      verifiedPrice: f(38171, "marketcheck_active"),
+    });
+    expect(v.price).toEqual({ text: "$38,171", from: "verified", label: "verified" });
+  });
+
+  it("no page price + stale Verify price -> shown, labeled unverified", () => {
+    const v = toCardView({
+      ...CAR, price: f<number>(null, "none"), priceVerified: false,
+      verifiedPrice: f(38171, "marketcheck_history"),
+    });
+    expect(v.price).toEqual({ text: "$38,171", from: "verified", label: "unverified" });
+  });
+
+  it("no price at all -> null", () => {
+    const v = toCardView({ ...CAR, price: f<number>(null, "none") });
+    expect(v.price).toEqual({ text: null, from: null, label: null });
+  });
+});
+
+describe("card header, verify label, notes (cosmetics)", () => {
+  const PASSAT_HIT = {
+    read_at: "x", variant_id: 62, generation_id: 60, commonness: null,
+    read: {
+      kind: "hit",
+      generation: { id: 60, make: "VOLKSWAGEN", model_family: "Passat", generation_code: "B5" },
+      variant: { id: 62, year: 2003, trim: "W8 4Motion", phase: "B5.5", horsepower: 270, transmissions_available: [] },
+    },
+  } as unknown as Car["catalog"];
+
+  it("catalog hit: eyebrow year+make, title model+trim, generation and phase chips", () => {
+    const v = toCardView({ ...CAR, year: f(2003), make: f("VOLKSWAGEN"), model: f("Passat"), trim: f("W8 4Motion"), catalog: PASSAT_HIT });
+    expect(v.header).toEqual({ eyebrow: "2003 VOLKSWAGEN", title: "Passat W8 4Motion", chips: ["B5", "B5.5"] });
+  });
+
+  it("no catalog: title from the car's model + trim, no chips", () => {
+    expect(toCardView(CAR).header).toEqual({ eyebrow: "2008 FORD", title: "Mustang Shelby GT500", chips: [] });
+  });
+
+  it("class tier is unknown for now, so the badge is hidden", () => {
+    expect(toCardView(CAR).classTier).toBeNull();
+  });
+
+  it("one verify label; none when there is no price", () => {
+    expect(toCardView(CAR).verifyLabel).toEqual({ text: "UNVERIFIED", tone: "warn" });
+    expect(toCardView({ ...CAR, priceVerified: true }).verifyLabel).toEqual({ text: "VERIFIED", tone: "ok" });
+    expect(toCardView({ ...CAR, errors: ["price_mismatch"] }).verifyLabel?.text).toBe("PRICE MISMATCH");
+    expect(toCardView({ ...CAR, price: f<number>(null, "none") }).verifyLabel).toBeNull();
+  });
+
+  it("one-line ineligible notes", () => {
+    expect(labelIneligible("body_not_in_set:convertible")).toBe("Not eligible: convertible");
+    expect(labelIneligible("body_not_in_set:null")).toBe("Not eligible: body unknown");
+    expect(labelIneligible("missing_core:rarity")).toBe("Needs listing count");
+    expect(labelIneligible("missing_core:power_to_weight")).toBe("Needs HP and weight");
+    expect(labelIneligible("not_in_catalog")).toBe("Not in catalog yet");
   });
 });

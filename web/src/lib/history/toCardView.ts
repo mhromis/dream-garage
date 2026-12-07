@@ -9,6 +9,7 @@ import type { CardView, ScoringCardView, FieldView, CatalogView } from "../garag
 import type { SubmissionCarSnapshot, SubmissionCarScoreRow } from "./types";
 import type { AttrBreakdown } from "../scoring/breakdown";
 import { usd } from "../garage/format";
+import { buildTiles } from "../garage/tiles";
 
 function fv(label: string, value: string | number | null, source = "saved",
             fmt?: (n: number) => string): FieldView {
@@ -86,10 +87,27 @@ export function snapshotToCardView(
     titleLine: titleLineOf(snap),
     identity, specs, listing, trust, safety: [],
     catalog,
-    lookup: snap.image_lookup ?? {
-      // Commit-2 rows (no image_lookup saved): silhouette fallback.
-      year: null, make: null, model: null, trim: null, color: null, bodyStyle: null,
+    header: {
+      eyebrow: [snap.year, snap.make].filter((p) => p != null && p !== "").map(String).join(" "),
+      title: [snap.model, snap.trim].filter((p) => p != null && p !== "").map(String).join(" ") || snap.display_name || "Car",
+      chips: snap.phase_tag ? [snap.phase_tag] : [],
     },
+    classTier: null,
+    lookup: {
+      ...(snap.image_lookup ?? {
+        // Commit-2 rows (no image_lookup saved): silhouette fallback.
+        year: null, make: null, model: null, trim: null, color: null, bodyStyle: null,
+      }),
+      variantId: snap.variant_id ?? null,
+    },
+    price: {
+      text: snap.price?.value != null ? usd(snap.price.value) : null,
+      from: snap.price?.value != null ? "page" : null,
+      label: snap.price?.value != null ? (snap.price.verified ? "verified" : "unverified") : null,
+    },
+    verifyLabel: snap.price?.value == null ? null
+      : snap.price.verified ? { text: "VERIFIED", tone: "ok" } : { text: "UNVERIFIED", tone: "warn" },
+    tiles: buildTiles({ catalogVariant: null, carHorsepower: null, carTransmission: null, miles: snap.miles ?? null }),
     priceVerified: !!snap.price?.verified,
     hasListingData: !!(snap.price?.value || snap.miles || snap.color_raw),
     recallCampaigns: [],

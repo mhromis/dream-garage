@@ -50,9 +50,12 @@ export function BudgetBar({
   const [draft, setDraft] = useState<string>(state.budget === null ? "" : String(state.budget));
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // Seed the draft from the current budget when editing starts (was a
+  // sync effect; react-hooks/set-state-in-effect).
+  const startEditing = () => {
     setDraft(state.budget === null ? "" : String(state.budget));
-  }, [state.budget]);
+    setEditing(true);
+  };
 
   useEffect(() => {
     if (editing) inputRef.current?.focus();
@@ -135,7 +138,7 @@ export function BudgetBar({
             ) : s.budgetSet ? (
               <button
                 type="button"
-                onClick={() => setEditing(true)}
+                onClick={startEditing}
                 className="cursor-text"
                 title="Click to edit budget"
               >
@@ -154,7 +157,7 @@ export function BudgetBar({
             ) : (
               <button
                 type="button"
-                onClick={() => setEditing(true)}
+                onClick={startEditing}
                 className="font-normal text-[18px] text-[#B9C4D8] underline underline-offset-2"
               >
                 set budget

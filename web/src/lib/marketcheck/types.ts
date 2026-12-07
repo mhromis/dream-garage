@@ -14,6 +14,7 @@ export interface MarketcheckRecord {
   dealerName: string | null;
   listingUrl: string | null;
   sourceHost: string | null;  // host of listingUrl, when present
+  exteriorColor?: string | null;  // absent in records cached before colors were kept
   endpoint: VerifyEndpoint;
 }
 

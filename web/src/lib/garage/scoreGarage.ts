@@ -15,13 +15,14 @@ import { pickSnapshot, type SnapshotLike } from "../scoring/snapshot";
 import { toScoreCarInput } from "../scoring/adapter";
 import type { Slot } from "./types";
 import type { Car } from "../car/types";
+import { effectivePrice } from "../car/price";
 import type { CatalogStore } from "../catalog/store";
 
 // Filled-but-no-catalog-hit input: price survives (budget counts it);
 // every scoring field is null; scoreCar short-circuits on
 // catalog_status "miss" with ineligible_reason "not_in_catalog".
 function missInput(car: Car): ScoreCarInput {
-  const price = car.verifiedPrice?.value ?? car.price?.value ?? null;
+  const price = effectivePrice(car).value;
   return {
     variant_id: null, generation_id: null, catalog_status: "miss",
     price,

@@ -6,6 +6,8 @@
 
 import "server-only";
 
+import { wagonRenderMismatch } from "./bodyMatch";
+
 import {
   resolveVehicle, fetchOptions, fetchRender, isEnabled,
 } from "./client";
@@ -21,7 +23,8 @@ export type PipelineOutcome =
   | { kind: "carimage"; confidence: Confidence; colorPreset: string | null; bytes: Uint8Array; contentType: string }
   | { kind: "silhouette"; reason:
       | "disabled" | "no_match" | "low_confidence" | "resolve_failed"
-      | "cap_reached" | "quota_exceeded" | "rate_limited" | "timeout" | "fetch_failed" };
+      | "cap_reached" | "quota_exceeded" | "rate_limited" | "timeout" | "fetch_failed"
+      | "body_mismatch" };
 
 export interface PipelineInput {
   year: number;
@@ -29,7 +32,12 @@ export interface PipelineInput {
   model: string;
   trim?: string | null;
   color?: string | null;
+  body?: string | null;  // car's body style; a wagon never gets a non-wagon render
   view?: string;         // default "front-3-4" (chosen because our silhouettes face left too)
+  // Manual carimage pin (manifest carimagePins) for this car's catalog
+  // variant: skip resolve and the body-mismatch check, render exactly
+  // this vehicle.
+  pin?: { make: string; model: string; year: number; view?: string; resolution?: "small" | "medium" | "hd" | "2k" } | null;
   width?: number;        // default 800
 }
 
@@ -62,15 +70,26 @@ export async function resolveCached(input: PipelineInput) {
 export async function runPipeline(input: PipelineInput): Promise<PipelineOutcome> {
   if (!isEnabled()) return { kind: "silhouette", reason: "disabled" };
 
-  const resolved = await resolveCached(input);
+  const resolved = input.pin
+    ? {
+        kind: "ok" as const,
+        vehicle: {
+          makeSlug: input.pin.make, modelSlug: input.pin.model, year: input.pin.year,
+          confidence: "high" as Confidence, displayMake: input.make, displayModel: input.model,
+        },
+      }
+    : await resolveCached(input);
   if (resolved.kind === "no_match") return { kind: "silhouette", reason: "no_match" };
   if (resolved.kind === "low_confidence") return { kind: "silhouette", reason: "low_confidence" };
   if (resolved.kind !== "ok") return { kind: "silhouette", reason: "resolve_failed" };
+  if (!input.pin && wagonRenderMismatch(input.body, resolved.vehicle.modelSlug)) {
+    return { kind: "silhouette", reason: "body_mismatch" };
+  }
 
   const presets = await getPresets();
   const match = mapColorToPreset(input.color ?? null, presets);
   const colorPreset = match.preset;
-  const view = input.view ?? DEFAULT_VIEW;
+  const view = input.pin?.view ?? input.view ?? DEFAULT_VIEW;
 
   // Combo key uses "vehicle_id" = make|model|year for stable counting.
   const vehicleKey = `${resolved.vehicle.makeSlug}|${resolved.vehicle.modelSlug}|${resolved.vehicle.year}`;
@@ -84,6 +103,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineOutcome
     colorPreset,
     view,
     width: input.width ?? 800,
+    resolution: input.pin?.resolution,
     format: "webp",
     framing: "balanced",
   });

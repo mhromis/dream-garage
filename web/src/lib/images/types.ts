@@ -19,8 +19,26 @@ export interface ManifestEntry {
   license?: string;           // e.g. "CC BY-SA 4.0"
 }
 
+// A carimage pin: for one catalog variant, request this carimage
+// vehicle instead of resolving year/make/model. Used when carimage
+// carries the right body under another model name or year (the 2003
+// Passat W8 wagon is "passat-variant", nearest year 2001). A pin
+// overrides the body-mismatch silhouette for its variant only. No
+// file: render bytes are never stored (D42).
+export interface CarimagePin {
+  id: string;
+  variantId: number;          // catalog variants.id
+  make: string;               // carimage make slug
+  model: string;              // carimage model slug
+  year: number;               // carimage model year to request
+  view?: string;              // default front-3-4
+  resolution?: "small" | "medium" | "hd" | "2k";  // default: w=800
+  note: string;               // why this pin exists
+}
+
 export interface Manifest {
   entries: ManifestEntry[];
+  carimagePins?: CarimagePin[];
 }
 
 export type LookupMiss = { kind: "miss"; body: string | null; color: string | null };
@@ -40,4 +58,5 @@ export interface LookupInput {
   trim?: string | null;
   color?: string | null;
   bodyStyle?: string | null;
+  variantId?: number | null;  // catalog variant, for carimage pins
 }

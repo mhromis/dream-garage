@@ -32,14 +32,28 @@ interface Props {
 
 export function BayImagePanel({ variant, bayLabel, input, onStatus }: Props) {
   const manifest = useManifest();
-  const [status, setStatus] = useState<ImageStatus>({ source: "pending" });
-  const [imageFailed, setImageFailed] = useState(false);
+  // The carimage result is stored with the lookup it answers, and the
+  // displayed status is derived from it, so a lookup change shows
+  // "pending" without a synchronous setState inside the effect.
+  const lookupKey = [input.year, input.make, input.model, input.trim, input.color, input.bodyStyle, input.variantId].join("|");
+  const [fetched, setFetched] = useState<{ key: string; status: ImageStatus } | null>(null);
+  // Which image (manifest file or blob URL) failed to load in the <img>.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   const manifestHit = useMemo(() => {
     if (!manifest) return null;
     const r = pickEntry(input, manifest);
     return r?.kind === "hit" ? r : null;
   }, [manifest, input]);
+
+  const status: ImageStatus = useMemo(() => {
+    if (!manifest) return { source: "pending" };
+    if (manifestHit) return { source: "manifest", file: manifestHit.file };
+    return fetched?.key === lookupKey ? fetched.status : { source: "pending" };
+  }, [manifest, manifestHit, fetched, lookupKey]);
+  const statusSrc = status.source === "manifest" ? `/car-art/${status.file}`
+    : status.source === "carimage" ? status.url : null;
+  const imageFailed = statusSrc !== null && failedSrc === statusSrc;
 
   const blobUrlRef = useRef<string | null>(null);
 
@@ -55,15 +69,13 @@ export function BayImagePanel({ variant, bayLabel, input, onStatus }: Props) {
 
     if (manifestHit) {
       release();
-      setStatus({ source: "manifest", file: manifestHit.file });
-      setImageFailed(false);
       return;
     }
 
-    // No pin → try carimage. We keep status as pending so the card
-    // shows a silhouette with the reading sweep.
-    setStatus({ source: "pending" });
-    setImageFailed(false);
+    // No pin → try carimage. Until the result for this lookup lands,
+    // status derives to pending, so the card shows a silhouette with
+    // the reading sweep.
+    const setStatus = (s: ImageStatus) => setFetched({ key: lookupKey, status: s });
 
     const qs = new URLSearchParams();
     if (input.year) qs.set("year", String(input.year));
@@ -71,6 +83,8 @@ export function BayImagePanel({ variant, bayLabel, input, onStatus }: Props) {
     if (input.model) qs.set("model", input.model);
     if (input.trim) qs.set("trim", input.trim);
     if (input.color) qs.set("color", input.color);
+    if (input.bodyStyle) qs.set("body", input.bodyStyle);
+    if (input.variantId != null) qs.set("variant", String(input.variantId));
 
     (async () => {
       try {
@@ -102,7 +116,7 @@ export function BayImagePanel({ variant, bayLabel, input, onStatus }: Props) {
     })();
 
     return () => { cancelled = true; };
-  }, [manifest, manifestHit, input.year, input.make, input.model, input.trim, input.color]);
+  }, [manifest, manifestHit, lookupKey, input.year, input.make, input.model, input.trim, input.color, input.bodyStyle, input.variantId]);
 
   // Release blob URL on unmount.
   useEffect(() => () => {
@@ -152,14 +166,14 @@ export function BayImagePanel({ variant, bayLabel, input, onStatus }: Props) {
           src={`/car-art/${status.file}`}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedSrc(statusSrc)}
         />
       ) : showCarimage && status.source === "carimage" ? (
         <img
           src={status.url}
           alt=""
           className="absolute inset-0 h-full w-full object-contain"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedSrc(statusSrc)}
         />
       ) : (
         <div className="relative flex h-full items-center justify-center px-4">

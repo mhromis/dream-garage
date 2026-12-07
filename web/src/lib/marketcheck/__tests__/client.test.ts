@@ -43,9 +43,9 @@ describe("normalizeListing", () => {
 });
 
 describe("pickBestListing", () => {
-  const A = { vin: "A", price: 1, miles: 1, firstSeen: null, lastSeen: "2026-10-01", dealerName: null, listingUrl: "https://a.example/x", sourceHost: "a.example" };
-  const B = { vin: "A", price: 2, miles: 2, firstSeen: null, lastSeen: "2026-10-28", dealerName: null, listingUrl: "https://b.example/y", sourceHost: "b.example" };
-  const C = { vin: "A", price: 3, miles: 3, firstSeen: null, lastSeen: "2026-09-01", dealerName: null, listingUrl: "https://autotrader.com/z", sourceHost: "autotrader.com" };
+  const A = { vin: "A", price: 1, miles: 1, firstSeen: null, lastSeen: "2026-10-01", dealerName: null, listingUrl: "https://a.example/x", sourceHost: "a.example", exteriorColor: null };
+  const B = { vin: "A", price: 2, miles: 2, firstSeen: null, lastSeen: "2026-10-28", dealerName: null, listingUrl: "https://b.example/y", sourceHost: "b.example", exteriorColor: null };
+  const C = { vin: "A", price: 3, miles: 3, firstSeen: null, lastSeen: "2026-09-01", dealerName: null, listingUrl: "https://autotrader.com/z", sourceHost: "autotrader.com", exteriorColor: null };
 
   it("prefers the one whose host matches the pasted link", () => {
     const r = pickBestListing([A, B, C], "autotrader.com");
@@ -79,5 +79,13 @@ describe("request plans do not leak the api_key", () => {
     const p = planHistory("1ZVHT88S985136623");
     expect(p.endpoint).toBe("/v2/history/car/1ZVHT88S985136623");
     expect(p.params).toEqual({});
+  });
+});
+
+describe("normalizeListing exterior color", () => {
+  it("keeps exterior_color, falls back to base_ext_color, else null", () => {
+    expect(normalizeListing({ exterior_color: " Liquid Red Metallic ", base_ext_color: "Red" }, "X").exteriorColor).toBe("Liquid Red Metallic");
+    expect(normalizeListing({ base_ext_color: "Silver" }, "X").exteriorColor).toBe("Silver");
+    expect(normalizeListing({ exterior_color: "" }, "X").exteriorColor).toBeNull();
   });
 });

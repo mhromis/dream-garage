@@ -158,6 +158,13 @@ Settled decisions, newest section at the bottom. Check here before reopening any
 |---|---|---|
 | D66 | **Supersedes D4 for now. A public copy of the repo is published for review** (job application), as a new GitHub repo named `dream-garage` built from a cleaned snapshot with one fresh commit; the private repo stays the working repo and its history is never made public. Scoring code and config are included. No open-source license: "all rights reserved, shared for review". Excluded from the public copy: real listing VINs and links, provider responses and anything derived from them in bulk (Marketcheck vocabulary files), raw outputs, personal contact details, and project-only docs. Test fixtures use made-up VINs, except NHTSA's public documentation example | No players yet, so a public scoring model gives nothing away today; it can move out of the public repo before launch. A fresh history avoids exposing everything ever committed. Privacy (D23) and provider terms (D43) still apply to anything public |
 
+## Demo prep (Dec 7, 2026)
+
+| # | Decision | Why |
+|---|---|---|
+| D67 | **Sleeper Agents budget raised from $45,000 to $65,000**, edited in place in v1 like D58 (no players, opens_at only set for solo testing). Saved garages keep the budget recorded at save time | The showcase garage (Passat W8 wagon, G8 GXP, CLS550) is a realistic sleeper set at today's prices and didn't fit $45k |
+| D68 | **carimage.dev renders may appear in screenshots in the public README.** Max checked the terms of his current plan on Dec 7, 2026. Render bytes are still never stored in the repo (D42) | Partly settles D42's "reassess before anyone else sees the app" for screenshots only; a hosted public app still needs the license check |
+
 ---
 
 ## Parked (ideas not yet decided or scheduled)

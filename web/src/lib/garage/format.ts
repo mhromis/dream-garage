@@ -1,5 +1,6 @@
 // Pure helpers for formatting and summary math.
 
+import { effectivePrice } from "../car/price";
 import type { GarageState, Slot } from "./types";
 import { isFilled } from "./types";
 
@@ -12,11 +13,13 @@ export function nullish<T>(v: T | null | undefined, fallback = "unknown"): T | s
   return v === null || v === undefined || v === "" ? fallback : v;
 }
 
+export { effectivePrice, type EffectivePrice } from "../car/price";
+
 export interface GarageSummary {
   filledCount: number;
   verifiedTotal: number;          // sum of priceVerified cars
   unverifiedTotal: number;        // sum of cars with a price but not verified
-  unknownPriceCount: number;      // filled cars whose price.value is null
+  unknownPriceCount: number;      // filled cars with neither a page nor a Verify price
   overallTotal: number;           // verified + unverified
   budgetSet: boolean;
   budget: number;                 // 0 if not set
@@ -31,8 +34,8 @@ export function summarize(state: GarageState): GarageSummary {
   for (const slot of state.slots) {
     if (!isFilled(slot)) continue;
     filledCount++;
-    const p = slot.car.price.value;
-    if (p === null || !Number.isFinite(p)) { unknownPriceCount++; continue; }
+    const p = effectivePrice(slot.car).value;
+    if (p === null) { unknownPriceCount++; continue; }
     if (slot.car.priceVerified) verifiedTotal += p;
     else unverifiedTotal += p;
   }

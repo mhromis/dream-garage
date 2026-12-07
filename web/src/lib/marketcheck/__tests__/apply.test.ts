@@ -3,7 +3,7 @@
 // mismatches do not overwrite the page price.
 
 import { describe, expect, it } from "vitest";
-import { buildPricePatch, FRESH_DAYS, PRICE_TOLERANCE } from "../apply";
+import { applyPatch, buildPricePatch, FRESH_DAYS, PRICE_TOLERANCE } from "../apply";
 import type { Car, Field } from "../../car/types";
 import type { VerifyResult } from "../types";
 
@@ -131,5 +131,24 @@ describe("buildPricePatch", () => {
     // Guards against silent tuning.
     expect(FRESH_DAYS).toBe(7);
     expect(PRICE_TOLERANCE).toBeCloseTo(0.05, 10);
+  });
+});
+
+describe("buildPricePatch exterior color", () => {
+  it("fills car.color from the Verify listing when the page had no color", () => {
+    const car = baseCar({ color: f<string>(null, "none") });
+    const p = buildPricePatch(car, verify({ endpoint: "active", exteriorColor: "Liquid Red Metallic" }), NOW);
+    expect(p.color).toEqual({ value: "Liquid Red Metallic", source: "marketcheck_active", verified: false });
+    expect(applyPatch(car, p).color.value).toBe("Liquid Red Metallic");
+  });
+  it("page color wins", () => {
+    const car = baseCar();   // color "Black"
+    const p = buildPricePatch(car, verify({ endpoint: "active", exteriorColor: "Red" }), NOW);
+    expect(p.color).toBeUndefined();
+    expect(applyPatch(car, p).color.value).toBe("Black");
+  });
+  it("no Verify color -> no change (records cached before colors were kept)", () => {
+    const car = baseCar({ color: f<string>(null, "none") });
+    expect(buildPricePatch(car, verify({ endpoint: "history" }), NOW).color).toBeUndefined();
   });
 });

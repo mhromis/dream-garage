@@ -1,10 +1,10 @@
 {
   "prompt_id": "sleeper-agents",
   "title": "Sleeper Agents",
-  "blurb": "Three cars your neighbor wouldn't look twice at, all secretly fast. $45k.",
+  "blurb": "Three cars your neighbor wouldn't look twice at, all secretly fast. $65k.",
   "scoring_version": "v1",
   "scoring_version_created_at": "2026-11-16",
-  "budget": 45000,
+  "budget": 65000,
   "slots": 3,
   "opens_at": null,
 

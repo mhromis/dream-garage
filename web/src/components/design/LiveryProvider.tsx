@@ -6,7 +6,7 @@
 
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import { DEFAULT_LIVERY, isLivery, LIVERY_STORAGE_KEY, type Livery } from "@/lib/design/livery";
 
 interface LiveryContextValue {
@@ -19,14 +19,29 @@ const LiveryContext = createContext<LiveryContextValue>({
   setLivery: () => {},
 });
 
-export function LiveryProvider({ children }: { children: React.ReactNode }) {
-  const [livery, setLiveryState] = useState<Livery>(DEFAULT_LIVERY);
+// The livery lives in localStorage; read it as an external store so the
+// server render and hydration use the default and the client then
+// switches, without a setState-in-effect. Same-tab writes notify via a
+// custom event; other tabs via "storage".
+const LIVERY_EVENT = "dg-livery-change";
 
-  useEffect(() => {
-    let stored: string | null = null;
-    try { stored = window.localStorage.getItem(LIVERY_STORAGE_KEY); } catch { /* private mode etc. */ }
-    if (isLivery(stored)) setLiveryState(stored);
-  }, []);
+function subscribe(cb: () => void): () => void {
+  window.addEventListener("storage", cb);
+  window.addEventListener(LIVERY_EVENT, cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener(LIVERY_EVENT, cb);
+  };
+}
+
+function readLivery(): Livery {
+  let stored: string | null = null;
+  try { stored = window.localStorage.getItem(LIVERY_STORAGE_KEY); } catch { /* private mode etc. */ }
+  return isLivery(stored) ? stored : DEFAULT_LIVERY;
+}
+
+export function LiveryProvider({ children }: { children: React.ReactNode }) {
+  const livery = useSyncExternalStore(subscribe, readLivery, () => DEFAULT_LIVERY);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -34,8 +49,8 @@ export function LiveryProvider({ children }: { children: React.ReactNode }) {
   }, [livery]);
 
   const setLivery = useCallback((l: Livery) => {
-    setLiveryState(l);
     try { window.localStorage.setItem(LIVERY_STORAGE_KEY, l); } catch { /* ignore */ }
+    window.dispatchEvent(new Event(LIVERY_EVENT));
   }, []);
 
   return (

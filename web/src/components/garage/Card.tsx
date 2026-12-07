@@ -3,9 +3,13 @@
 // docs/design/livery-reference.html:
 //   - 170px image panel with bay label, diagonal livery stripes and
 //     silhouette (odd bays navy/light car, even bays white/dark car)
-//   - header: year+make muted / model display italic / "?" class badge
-//   - three stat tiles: HP, miles, gearbox
-//   - footer rule, price (display italic) and status + verify
+//   - header: "{year} {make}" eyebrow / "{model} {trim}" display italic
+//     (wraps to two lines) / generation and phase chips / class badge
+//     only when a tier is known
+//   - stat tiles: HP, miles, gearbox; a tile with no value is hidden (CardView.tiles; catalog
+//     variant first on a hit)
+//   - footer rule, price (display italic) or a muted "No price yet"
+//     line, one Verify status label + verify button
 //   - Details accordion with every field from the CardView, so the
 //     source chips and recall-query detail stay available without
 //     cluttering the main card.
@@ -34,52 +38,6 @@ function Tile({ value, label }: { value: string; label: string }) {
       <div className="mt-1 font-[family-name:var(--font-display)] text-[10px] uppercase tracking-[0.08em] text-[color:var(--ink-muted)]">{label}</div>
     </div>
   );
-}
-
-function tileValue(f: FieldView | undefined): string {
-  if (!f || f.isUnknown) return "—";
-  return f.value;
-}
-
-// Miles -> short form: 9589 -> 9.6K, 128450 -> 128K.
-function shortMiles(raw: string | undefined): string {
-  if (!raw) return "—";
-  const digits = raw.replace(/[^\d]/g, "");
-  const n = Number(digits);
-  if (!Number.isFinite(n) || n <= 0) return "—";
-  if (n >= 100_000) return `${Math.round(n / 1000)}K`;
-  if (n >= 1_000) return `${(n / 1000).toFixed(1)}K`;
-  return String(n);
-}
-
-// Transmission -> gearbox tile text, kept short. "Automatic" -> "AT",
-// "Manual" -> "MT", keeps a trailing speed like "6-speed" when present.
-function gearboxShort(raw: string | undefined): { value: string; sub: string } {
-  if (!raw || raw === "unknown") return { value: "—", sub: "GEARBOX" };
-  const s = raw.toLowerCase();
-  const speed = raw.match(/(\d+)\s*[- ]?\s*speed/i)?.[1];
-  let kind = raw.toUpperCase();
-  if (/manual|mt\b/.test(s)) kind = "MT";
-  else if (/automatic|at\b|cvt|dct|dsg/.test(s)) {
-    if (/cvt/.test(s)) kind = "CVT";
-    else if (/dct|dsg/.test(s)) kind = "DCT";
-    else kind = "AT";
-  }
-  return { value: kind, sub: speed ? `${speed}-SPEED` : "GEARBOX" };
-}
-
-function findSpec(view: CardView, label: string): FieldView | undefined {
-  return view.specs.find((f) => f.label === label);
-}
-
-function statusChip(view: CardView): { text: string; color: string } {
-  const priceMismatch = view.errors.includes("price_mismatch");
-  if (priceMismatch) return { text: "PRICE MISMATCH", color: "var(--s3)" };
-  const trust = view.trust[0];
-  if (!trust) return { text: "UNVERIFIED", color: "var(--s3)" };
-  if (trust.value === "verified") return { text: "VERIFIED", color: "var(--ink)" };
-  if (trust.value === "no price to verify") return { text: "PRICE UNKNOWN", color: "var(--ink-muted)" };
-  return { text: "UNVERIFIED", color: "var(--s3)" };
 }
 
 function FieldBadge({ f }: { f: FieldView }) {
@@ -144,26 +102,14 @@ export function Card({
   const variant: BayVariant = bayIndex % 2 === 0 ? "navy" : "white";
   const bayLabel = `BAY ${String(bayIndex + 1).padStart(2, "0")}`;
 
-  const hp = findSpec(view, "Horsepower");
-  const miles = view.listing.find((f) => f.label === "Mileage");
-  const tx = findSpec(view, "Transmission");
-  const gearbox = gearboxShort(tx?.value);
+  const { hp, miles, gearbox } = view.tiles;
 
-  const priceField = view.listing.find((f) => f.label === "Price");
-  const priceText = priceField && !priceField.isUnknown ? priceField.value : "PRICE UNKNOWN";
-  const status = statusChip(view);
-
-  const yearMake = [view.identity[0]?.value, view.identity[1]?.value]
-    .filter((v) => v && v !== "unknown")
-    .join(" ");
-  // When the catalog gave us a hit, prefer its generation+trim name
-  // (e.g. "987.1 Cayman S") over the vPIC model string.
-  const catalogName = view.catalog.name;
-  const model = catalogName
-    ? catalogName
-    : view.identity[2]?.value && view.identity[2].value !== "unknown"
-      ? view.identity[2].value
-      : view.titleLine || "Car";
+  const tiles = [
+    hp && { value: hp, label: "HP" },
+    miles && { value: miles, label: "MILES" },
+    gearbox && { value: gearbox.value, label: gearbox.sub },
+  ].filter((x): x is { value: string; label: string } => !!x);
+  const { eyebrow, title, chips } = view.header;
   const catalogLine =
     view.catalog.status === "hit"
       ? (view.catalog.ambiguousResolvedByListingTrim
@@ -189,18 +135,22 @@ export function Card({
         {/* ----- Header ----- */}
         <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0">
-            {yearMake && (
-              <div className="text-[13px] text-[color:var(--ink-muted)] truncate">{yearMake}</div>
+            {eyebrow && (
+              <div className="truncate text-[13px] text-[color:var(--ink-muted)]">{eyebrow}</div>
             )}
-            <div className="truncate font-[family-name:var(--font-display)] text-[28px] font-bold italic uppercase leading-none">
-              {model}
+            <div className="line-clamp-2 break-words font-[family-name:var(--font-display)] text-[28px] font-bold italic uppercase leading-[1.05]">
+              {title}
               {view.catalog.est && (
                 <span className="ml-2 align-middle rounded bg-amber-100 px-1 text-[10px] font-semibold uppercase text-amber-800 not-italic">est.</span>
               )}
             </div>
-            {view.catalog.phaseTag && (
-              <div className="mt-0.5 inline-block rounded bg-gray-100 px-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[color:var(--ink-muted)]">
-                {view.catalog.phaseTag}
+            {chips.length > 0 && (
+              <div className="mt-1 flex flex-wrap gap-1">
+                {chips.map((c) => (
+                  <span key={c} className="rounded bg-gray-100 px-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[color:var(--ink-muted)]">
+                    {c}
+                  </span>
+                ))}
               </div>
             )}
             {catalogLine && (
@@ -219,32 +169,40 @@ export function Card({
               <ScoringBlock scoring={view.scoring} />
             )}
           </div>
-          <div
-            className="flex h-[46px] w-[46px] shrink-0 flex-col items-center justify-center font-[family-name:var(--font-display)] leading-none"
-            style={{ background: "var(--gold)", transform: "skewX(-8deg)" }}
-            aria-label="class"
-            title="Class comes later"
-          >
-            <span className="text-[18px] font-bold">?</span>
-            <span className="text-[8px]">CLASS</span>
-          </div>
+          {view.classTier && (
+            <div
+              className="flex h-[46px] w-[46px] shrink-0 flex-col items-center justify-center font-[family-name:var(--font-display)] leading-none"
+              style={{ background: "var(--gold)", transform: "skewX(-8deg)" }}
+              aria-label="class"
+            >
+              <span className="text-[18px] font-bold">{view.classTier}</span>
+              <span className="text-[8px]">CLASS</span>
+            </div>
+          )}
         </div>
 
         {/* ----- Stat tiles ----- */}
-        <div className="grid grid-cols-3 gap-1.5 font-[family-name:var(--font-display)]">
-          <Tile value={tileValue(hp)} label="HP" />
-          <Tile value={shortMiles(miles?.value)} label="MILES" />
-          <Tile value={gearbox.value} label={gearbox.sub} />
-        </div>
+        {tiles.length > 0 && (
+          <div className="grid grid-cols-3 gap-1.5 font-[family-name:var(--font-display)]">
+            {tiles.map((x) => <Tile key={x.label} value={x.value} label={x.label} />)}
+          </div>
+        )}
 
         {/* ----- Footer: rule, price, status, verify ----- */}
         <div
           className="mt-auto flex flex-wrap items-baseline justify-between gap-2 pt-2.5"
           style={{ borderTop: "1.5px solid var(--ink)" }}
         >
-          <span className="font-[family-name:var(--font-display)] text-[28px] font-bold italic leading-none">
-            {priceText}
-          </span>
+          {view.price.text ? (
+            <span
+              className="font-[family-name:var(--font-display)] text-[28px] font-bold italic leading-none"
+              title={view.price.from === "verified" ? "Price from Verify (the page had none)" : undefined}
+            >
+              {view.price.text}
+            </span>
+          ) : (
+            <span className="text-[12px] text-[color:var(--ink-muted)]">No price yet · press Verify</span>
+          )}
           <div className="flex items-center gap-3">
             {view.catalog.status === "hit"
               && view.catalog.commonness == null
@@ -253,12 +211,14 @@ export function Card({
               <CountButton variantId={view.catalog.variantId} onCounted={onCommonness} />
             )}
             <VerifyButton car={car} onPatch={onPatch} />
-            <span
-              className="font-[family-name:var(--font-display)] text-[12px] font-semibold tracking-[0.08em]"
-              style={{ color: status.color }}
-            >
-              {status.text}
-            </span>
+            {view.verifyLabel && (
+              <span
+                className="font-[family-name:var(--font-display)] text-[12px] font-semibold tracking-[0.08em]"
+                style={{ color: view.verifyLabel.tone === "ok" ? "var(--ink)" : "var(--s3)" }}
+              >
+                {view.verifyLabel.text}
+              </span>
+            )}
           </div>
         </div>
 
@@ -341,7 +301,7 @@ function ScoringBlock({ scoring }: { scoring: ScoringCardView }) {
   const [open, setOpen] = useState(false);
   if (!scoring.eligible) {
     return (
-      <div className="mt-1 rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-900">
+      <div className="mt-1 truncate text-[11px] text-amber-900">
         {scoring.ineligibleReasonLabel}
       </div>
     );

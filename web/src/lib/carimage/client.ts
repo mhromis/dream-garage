@@ -185,6 +185,10 @@ export interface RenderParams {
   colorPreset?: string | null;   // when null, carimage picks the default paint
   view: string;                   // e.g. "front-3-4"
   width?: number;                 // default 800
+  // carimage size preset (longer side: small 640, medium 1280, hd 1920,
+  // 2k 2560). When set, w is not sent: carimage lets w override it.
+  // Size never changes the monthly count (vehicle + color + angle).
+  resolution?: "small" | "medium" | "hd" | "2k";
   format?: "webp" | "png" | "jpg";
   framing?: "balanced" | "tight" | "wide";
 }
@@ -212,7 +216,8 @@ export async function fetchRender(params: RenderParams): Promise<RenderResult> {
   url.searchParams.set("year", String(params.year));
   url.searchParams.set("view", params.view);
   url.searchParams.set("format", params.format ?? "webp");
-  url.searchParams.set("w", String(params.width ?? 800));
+  if (params.resolution) url.searchParams.set("resolution", params.resolution);
+  else url.searchParams.set("w", String(params.width ?? 800));
   if (params.framing) url.searchParams.set("framing", params.framing);
   if (params.colorPreset) url.searchParams.set("color", params.colorPreset);
 

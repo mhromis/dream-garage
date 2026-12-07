@@ -11,6 +11,7 @@
 // vPIC is not estimated.
 
 import type { Car } from "../car/types";
+import { effectivePrice } from "../car/price";
 import type { CatalogVariant } from "../catalog/types";
 import type { ScoreCarInput } from "./breakdown";
 import { milesPerYear } from "./dataGates";
@@ -87,7 +88,7 @@ export function toScoreCarInput(a: AdapterInput): ScoreCarInput {
   return {
     variant_id: variant.id,
     generation_id: a.generationId,
-    price: car.price?.value ?? null,
+    price: effectivePrice(car).value,   // page price, else Verify price
     body: (variant.body as Body | null) ?? null,
     drivetrain: normalizeDrivetrainOut(variant.drivetrain),
     aspiration: normalizeAspiration(variant.aspiration),

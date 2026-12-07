@@ -5,8 +5,9 @@
 // can decide how to render them.
 
 import type { Car, Field } from "../car/types";
-import { displayName } from "../catalog/displayName";
-import { usd } from "./format";
+import { displayName, modelTrimName } from "../catalog/displayName";
+import { effectivePrice, usd } from "./format";
+import { buildTiles, type Tiles } from "./tiles";
 import type { CarBreakdown, AttrBreakdown } from "../scoring/breakdown";
 
 export interface FieldView {
@@ -54,6 +55,11 @@ export interface CardView {
   originalInput: string;
 
   titleLine: string;              // e.g. "2008 Ford Mustang Shelby GT500"
+  // Card header (D40 card): eyebrow "{year} {make}", title "{model}
+  // {trim}" (catalog names on a hit), generation and phase as chips.
+  header: CardHeader;
+  // Class badge tier; null until a tier exists (the card hides it).
+  classTier: string | null;
   identity: FieldView[];
   specs: FieldView[];
   listing: FieldView[];
@@ -69,7 +75,23 @@ export interface CardView {
     trim: string | null;
     color: string | null;
     bodyStyle: string | null;
+    variantId: number | null;   // catalog hit variant, for carimage pins
   };
+
+  // The price the card shows and the meter counts (effectivePrice).
+  // label is "verified" only when the Verify match is fresh.
+  price: {
+    text: string | null;            // "$38,171", null when no price at all
+    from: "page" | "verified" | null;
+    label: "verified" | "unverified" | null;
+  };
+
+  // The card's single Verify status label; null when there is no price
+  // (the card shows "No price yet · press Verify" instead).
+  verifyLabel: { text: "VERIFIED" | "UNVERIFIED" | "PRICE MISMATCH"; tone: "ok" | "warn" } | null;
+
+  // Stat tiles. HP and gearbox come from the catalog variant on a hit.
+  tiles: Tiles;
 
   // Flags the card can use to decide badges.
   priceVerified: boolean;
@@ -83,6 +105,12 @@ export interface CardView {
   // list of attribute breakdowns; ineligible cars carry just the
   // eligibility reason so the card can show a plain-text line.
   scoring: ScoringCardView | null;
+}
+
+export interface CardHeader {
+  eyebrow: string;     // "2003 VOLKSWAGEN"
+  title: string;       // "Passat W8 4Motion"
+  chips: string[];     // ["B5", "B5.5"]
 }
 
 export interface ScoringCardView {
@@ -113,16 +141,18 @@ export function toScoringCardView(bd: CarBreakdown | undefined | null): ScoringC
   };
 }
 
-function labelIneligible(reason: string): string {
+// One-line card notes ("Not eligible: convertible", "Needs listing count").
+export function labelIneligible(reason: string): string {
   if (reason.startsWith("body_not_in_set:")) {
     const body = reason.slice("body_not_in_set:".length);
-    return `body not in this prompt's list: ${body}`;
+    return body && body !== "null" ? `Not eligible: ${body}` : "Not eligible: body unknown";
   }
-  if (reason === "missing_core:power_to_weight") return "missing core: power-to-weight (hp or weight)";
-  if (reason === "missing_core:rarity") return "missing core: rarity (no commonness count)";
-  if (reason === "missing_core:rarity_bounds_uncalibrated") return "scoring config: N_max not calibrated";
-  if (reason.startsWith("missing_core:")) return `missing core: ${reason.slice("missing_core:".length)}`;
-  return reason;
+  if (reason === "not_in_catalog") return "Not in catalog yet";
+  if (reason === "missing_core:power_to_weight") return "Needs HP and weight";
+  if (reason === "missing_core:rarity") return "Needs listing count";
+  if (reason === "missing_core:rarity_bounds_uncalibrated") return "Scoring not calibrated";
+  if (reason.startsWith("missing_core:")) return `Needs ${reason.slice("missing_core:".length).replace(/_/g, " ")}`;
+  return `Not eligible: ${reason}`;
 }
 
 function fv<T>(label: string, f: Field<T>, format?: (v: T) => string): FieldView {
@@ -145,6 +175,26 @@ function titleLineOf(car: Car): string {
     .filter((p) => p !== null && p !== "")
     .map(String);
   return parts.join(" ").trim();
+}
+
+function headerOf(car: Car): CardHeader {
+  const eyebrow = [car.year.value, car.make.value]
+    .filter((p) => p !== null && p !== "").map(String).join(" ");
+  const read = car.catalog?.read;
+  const gen = read?.kind === "hit" || read?.kind === "ambiguous" ? read.generation ?? null : null;
+  const variant = read?.kind === "hit" ? read.variant : read?.kind === "ambiguous" ? read.candidates[0] ?? null : null;
+  if (gen && variant) {
+    const chips: string[] = [];
+    for (const c of [gen.generation_code, variant.phase]) {
+      const s = (c ?? "").trim();
+      if (s && !chips.includes(s)) chips.push(s);
+    }
+    const title = modelTrimName(gen, variant);
+    if (title) return { eyebrow, title, chips };
+  }
+  const title = [car.model.value, car.trim.value]
+    .filter((p) => p !== null && p !== "").map(String).join(" ");
+  return { eyebrow, title: title || "Car", chips: [] };
 }
 
 function toCatalogView(car: Car): CatalogView {
@@ -263,6 +313,13 @@ export function toCardView(car: Car, scoring?: CarBreakdown | null): CardView {
     fv("Crash rating", car.crashRating),
   ];
 
+  const ep = effectivePrice(car);
+  const price: CardView["price"] = {
+    text: ep.value === null ? null : usd(ep.value),
+    from: ep.from,
+    label: ep.from === null ? null : car.priceVerified ? "verified" : "unverified",
+  };
+
   const hasListingData = !!(car.price.value || car.miles.value || car.color.value || car.title.value);
 
   return {
@@ -271,6 +328,8 @@ export function toCardView(car: Car, scoring?: CarBreakdown | null): CardView {
     finalLink: car.finalLink,
     originalInput: car.originalInput,
     titleLine: titleLineOf(car) || "Car",
+    header: headerOf(car),
+    classTier: null,
     identity, specs, listing, trust, safety,
     catalog: toCatalogView(car),
     lookup: {
@@ -280,7 +339,19 @@ export function toCardView(car: Car, scoring?: CarBreakdown | null): CardView {
       trim: car.trim.value,
       color: car.color.value,
       bodyStyle: car.bodyStyle.value,
+      variantId: car.catalog?.read.kind === "hit" ? car.catalog.read.variant.id : null,
     },
+    price,
+    verifyLabel: priceMismatch ? { text: "PRICE MISMATCH", tone: "warn" }
+      : price.text === null ? null
+      : car.priceVerified ? { text: "VERIFIED", tone: "ok" }
+      : { text: "UNVERIFIED", tone: "warn" },
+    tiles: buildTiles({
+      catalogVariant: car.catalog?.read.kind === "hit" ? car.catalog.read.variant : null,
+      carHorsepower: car.horsepower.value,
+      carTransmission: car.transmission.value,
+      miles: car.miles.value,
+    }),
     priceVerified: car.priceVerified,
     hasListingData,
     recallCampaigns: [...car.recallCampaigns],

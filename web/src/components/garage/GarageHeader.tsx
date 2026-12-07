@@ -23,6 +23,15 @@ function fmtUsd(n: number): string {
   return `$${Math.round(n).toLocaleString()}`;
 }
 
+// Meter text. Under (or at) the limit: "$62,701 of $65,000 · $2,299
+// left", normal color. Over: "$70,000 of $65,000 · over by $5,000",
+// red (budgetOver). The overage is always a positive amount.
+export function budgetLine(spent: number, limit: number, over: boolean): string {
+  const head = `${fmtUsd(spent)} of ${fmtUsd(limit)}`;
+  if (over || spent > limit) return `${head} · over by ${fmtUsd(Math.abs(spent - limit))}`;
+  return `${head} · ${fmtUsd(limit - spent)} left`;
+}
+
 export interface GarageHeaderView {
   challenge: Challenge | null;
   breakdown: SlotScoredBreakdown | null;
@@ -57,6 +66,9 @@ export function garageHeaderLines(v: GarageHeaderView): {
       verifiedNote: null,
     };
   }
+  // The limit the score was computed against (same prompt file as
+  // BUDGET; the server re-scores a breakdown saved under another limit).
+  const limit = breakdown.budget.limit;
   const spent = breakdown.budget.spent;
   const over = breakdown.budget.over;
   const synergy = (() => {
@@ -78,7 +90,7 @@ export function garageHeaderLines(v: GarageHeaderView): {
   const verifiedNote = v.anyUnverifiedPrice ? "price unverified (D30)" : null;
   return {
     synergy,
-    budget: `${fmtUsd(spent)} of ${fmtUsd(BUDGET)}${over ? ` — over by ${fmtUsd(spent - BUDGET)}` : ""}`,
+    budget: budgetLine(spent, limit, over),
     budgetOver: over,
     totalLabel,
     totalReason,

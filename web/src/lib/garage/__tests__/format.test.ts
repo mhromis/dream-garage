@@ -99,3 +99,22 @@ describe("collectExistingVins", () => {
     expect(collectExistingVins(state.slots)).toEqual(new Set(["1111111111111111A", "2222222222222222B"]));
   });
 });
+
+describe("summarize with Verify-only prices", () => {
+  it("counts a Verify price when the page had none (G8: VERIFIED but $0 before)", () => {
+    const g8 = makeCar("A".repeat(17), null, true);
+    g8.verifiedPrice = { value: 38171, source: "marketcheck_active", verified: false };
+    const state: GarageState = { budget: 45000, slots: [filled(g8), filled(makeCar("B".repeat(17), null, false)), null] };
+    const s = summarize(state);
+    expect(s.verifiedTotal).toBe(38171);
+    expect(s.overallTotal).toBe(38171);
+    expect(s.unknownPriceCount).toBe(1);
+    expect(s.overUnder).toBe(45000 - 38171);
+  });
+
+  it("page price still wins over a Verify price", () => {
+    const car = makeCar("A".repeat(17), 20000, false);
+    car.verifiedPrice = { value: 19000, source: "marketcheck_active", verified: false };
+    expect(summarize({ budget: null, slots: [filled(car), null, null] }).overallTotal).toBe(20000);
+  });
+});

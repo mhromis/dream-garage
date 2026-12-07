@@ -712,3 +712,85 @@ describe("catalogWrite", () => {
     }
   });
 });
+
+// --- displacement_l precision (numeric(4,2)) -------------------------------
+// vPIC reports the VW W8 as 3.999 L; Postgres stores 4.00. Before the fix
+// the insert re-read (by the unrounded value) missed its own row and threw
+// supabase_variant_insert_vanished, and a re-run missed the existing
+// variant and paid for the AI estimate again. Made-up VIN, real W8 pattern.
+const W8_VIN = "WVWZK63BX3E571620";
+const W8_VPIC: VpicDecode = {
+  trim: "W8 4Motion", bodyClass: "Wagon", drivetrain: "AWD/All-Wheel Drive",
+  fuelType: "Gasoline", fuelTypeSecondary: null,
+  cylinders: 8, displacementL: 3.999, horsepower: 270,
+  engine: null, engineConfigurationRaw: "", turboRaw: "",
+  transmissionRaw: "", doors: 4,
+};
+const W8_GEN = {
+  generation_code: "B5", generation_name: "B5 Passat", year_start: 1996,
+  year_end: 2005, phase: "B5.5", confidence: "high" as const,
+  check_me: false, sources: [{ url: "x", note: "n" }], notes: null,
+};
+const W8_AI = {
+  horsepower: 270, curb_weight_lb: 3847,
+  engine_configuration: "w" as const, aspiration: "na" as const, drivetrain: "awd" as const,
+  confidence: "medium" as const, sources: [{ url: "https://x.example/w8", field: "horsepower" }], notes: null,
+};
+
+// Postgres-like variant insert: stores displacement rounded to 2 decimals,
+// then re-reads by the caller's exact values (as supabase.ts does).
+function pgLikeStore() {
+  const s = memStore();
+  s.insertVariantIgnore = async (row) => {
+    const stored = row.displacement_l == null ? null : Math.round(row.displacement_l * 100) / 100;
+    const same = (v: CatalogVariant) => v.generation_id === row.generation_id && v.year === row.year &&
+      (v.trim ?? null) === (row.trim ?? null) && (v.body ?? null) === (row.body ?? null) &&
+      (v.drivetrain ?? null) === (row.drivetrain ?? null);
+    if (!s._variants.some((v) => same(v) && v.displacement_l === stored)) {
+      s._variants.push({ id: 100 + s._variants.length, ...row, displacement_l: stored });
+    }
+    const got = s._variants.find((v) => same(v) && (v.displacement_l ?? null) === (row.displacement_l ?? null));
+    if (!got) throw new Error("supabase_variant_insert_vanished");
+    return got;
+  };
+  return s;
+}
+
+describe("catalogWrite: displacement precision", () => {
+  it("vPIC 3.999 L: variant stored at 4, re-read finds it, vin_pattern written", async () => {
+    const store = pgLikeStore();
+    const r = await catalogWrite(store, {
+      vin: W8_VIN, year: 2003, make: "VOLKSWAGEN", model: "Passat",
+      listingTrim: "W8 4Motion", vpic: W8_VPIC,
+      aiGen: async () => aiGenStub(W8_GEN),
+      aiEstimate: async () => aiEstimateStub(W8_AI),
+    });
+    expect(r.read.kind).toBe("hit");
+    if (r.read.kind === "hit") {
+      expect(r.read.variant.displacement_l).toBe(4);
+      expect(r.read.variant.body).toBe("wagon");
+    }
+    expect(store._vinPatterns).toHaveLength(1);
+  });
+
+  it("re-run with the variant already stored at 4 and no vin_pattern: reuses it, no AI estimate", async () => {
+    const store = pgLikeStore();
+    await catalogWrite(store, {
+      vin: W8_VIN, year: 2003, make: "VOLKSWAGEN", model: "Passat",
+      listingTrim: "W8 4Motion", vpic: W8_VPIC,
+      aiGen: async () => aiGenStub(W8_GEN),
+      aiEstimate: async () => aiEstimateStub(W8_AI),
+    });
+    store._vinPatterns.length = 0;   // the state the failed paste left behind
+    const variantsBefore = store._variants.length;
+    const r = await catalogWrite(store, {
+      vin: W8_VIN, year: 2003, make: "VOLKSWAGEN", model: "Passat",
+      listingTrim: "W8 4Motion", vpic: W8_VPIC,
+      aiGen: async () => { throw new Error("aiGen must not be called"); },
+      aiEstimate: async () => { throw new Error("aiEstimate must not be called"); },
+    });
+    expect(r.read.kind).toBe("hit");
+    expect(store._variants.length).toBe(variantsBefore);
+    expect(store._vinPatterns).toHaveLength(1);
+  });
+});

@@ -22,6 +22,9 @@ export interface MarketcheckListing {
   vdp_url?: string;
   source?: string;
   dealer?: { name?: string } | string;
+  // Active search returns these by default; history only on fields=.
+  exterior_color?: string;
+  base_ext_color?: string;
 }
 
 function maskedLog(endpoint: string, vin: string, status: number | string, extra = ""): void {
@@ -77,6 +80,11 @@ export interface NormalizedListing {
   dealerName: string | null;
   listingUrl: string | null;
   sourceHost: string | null;
+  exteriorColor: string | null;   // exterior_color, else base_ext_color
+}
+
+function nonEmpty(s: unknown): string | null {
+  return typeof s === "string" && s.trim() !== "" ? s.trim() : null;
 }
 
 export function normalizeListing(l: MarketcheckListing, vin: string): NormalizedListing {
@@ -97,6 +105,7 @@ export function normalizeListing(l: MarketcheckListing, vin: string): Normalized
     dealerName,
     listingUrl: url,
     sourceHost,
+    exteriorColor: nonEmpty(l.exterior_color) ?? nonEmpty(l.base_ext_color),
   };
 }
 

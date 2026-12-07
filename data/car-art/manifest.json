@@ -51,5 +51,26 @@
       "author": "crash71100",
       "license": "CC0"
     }
+  ],
+  "carimagePins": [
+    {
+      "id": "vw-passat-w8-4motion-wagon-2003-v62",
+      "variantId": 62,
+      "make": "volkswagen",
+      "model": "passat-variant",
+      "year": 2001,
+      "view": "front-3-4",
+      "note": "2003 Passat W8 4Motion wagon (catalog variant 62). carimage has no 2003 wagon; 2001 passat-variant is the nearest available year, same B5.5 generation, wagon body. Overrides the body-mismatch silhouette for this variant only."
+    },
+    {
+      "id": "pontiac-g8-gxp-2009-v58",
+      "variantId": 58,
+      "make": "pontiac",
+      "model": "g8",
+      "year": 2010,
+      "view": "front-3-4",
+      "resolution": "2k",
+      "note": "2009 Pontiac G8 GXP (catalog variant 58). Max-picked render, closer to the GXP look than the 2009 match."
+    }
   ]
 }

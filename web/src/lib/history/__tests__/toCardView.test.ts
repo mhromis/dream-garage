@@ -40,7 +40,7 @@ describe("snapshotToCardView", () => {
     expect(v.identity.find((f) => f.label === "Make")?.value).toBe("Porsche");
     expect(v.listing.find((f) => f.label === "Price")?.value).toContain("25,000");
     expect(v.lookup).toEqual({
-      year: 2006, make: "Porsche", model: "Cayman", trim: "S", color: "Red", bodyStyle: "Coupe",
+      year: 2006, make: "Porsche", model: "Cayman", trim: "S", color: "Red", bodyStyle: "Coupe", variantId: 42,
     });
     expect(v.scoring?.eligible).toBe(true);
     expect(v.scoring?.carScore).toBe(72.3);
@@ -60,7 +60,7 @@ describe("snapshotToCardView", () => {
     const v = snapshotToCardView(legacy, null);
     expect(v.titleLine).toBe("VE G8 GXP");
     // image_lookup falls back to all-null, so the Card renders a silhouette.
-    expect(v.lookup).toEqual({ year: null, make: null, model: null, trim: null, color: null, bodyStyle: null });
+    expect(v.lookup).toEqual({ year: null, make: null, model: null, trim: null, color: null, bodyStyle: null, variantId: 1 });
     // No score row -> no scoring section.
     expect(v.scoring).toBeNull();
   });

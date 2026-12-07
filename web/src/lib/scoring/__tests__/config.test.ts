@@ -13,7 +13,7 @@ describe("Sleeper Agents v1 config", () => {
   it("parses cleanly and matches the design", () => {
     expect(cfg.prompt_id).toBe("sleeper-agents");
     expect(cfg.scoring_version).toBe("v1");
-    expect(cfg.budget).toBe(45000);
+    expect(cfg.budget).toBe(65000);
     expect(cfg.slots).toBe(3);
     expect(cfg.opens_at).toBeNull();                        // filled at challenge time (D53)
     expect(cfg.combiner).toBe("geometric");

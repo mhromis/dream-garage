@@ -29,12 +29,31 @@ export interface PricePatch {
   lastSeen: Field<string>;
   errorsToAdd: string[];
   errorsToRemove: string[];     // clear a stale "price_mismatch" if the new check agrees
+  // The listing's exterior color from Verify, set only when the page gave
+  // no color (page color wins). Drives the render color via the
+  // existing color map (carimage/colorMap).
+  color?: Field<string>;
 }
 
 export function buildPricePatch(
   car: Car,
   verify: VerifyResult,
   now: Date = new Date(),
+): PricePatch {
+  const patch = buildPriceOnly(car, verify, now);
+  const rec = verify.record;
+  const pageColor = car.color?.value;
+  if (rec?.exteriorColor && (pageColor === null || pageColor === undefined || pageColor === "")) {
+    const source = rec.endpoint === "active" ? "marketcheck_active" : "marketcheck_history";
+    patch.color = { value: rec.exteriorColor, source, verified: false };
+  }
+  return patch;
+}
+
+function buildPriceOnly(
+  car: Car,
+  verify: VerifyResult,
+  now: Date,
 ): PricePatch {
   const base: PricePatch = {
     priceVerified: car.priceVerified,
@@ -142,6 +161,7 @@ export function applyPatch(car: Car, patch: PricePatch): Car {
     verifiedPrice: patch.verifiedPrice,
     verifiedBy: patch.verifiedBy,
     lastSeen: patch.lastSeen,
+    ...(patch.color ? { color: patch.color } : {}),
     errors: nextErrors,
   };
 }

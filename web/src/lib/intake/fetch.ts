@@ -34,6 +34,11 @@ const CHALLENGE_MARKERS = [
   /captcha-delivery\.com/i,
   /<script[^>]+datadome/i,
   /enable JS and disable any ad blocker/i,
+  // Akamai block page (Autotrader, Dec 2026): served as HTTP 200 with
+  // title "page unavailable", assets under /akamai-block/ and a
+  // reCAPTCHA container with id="botbuster".
+  /\/akamai-block\//i,
+  /id="botbuster"/i,
 ];
 
 export interface BlockVerdict {

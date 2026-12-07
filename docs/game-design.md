@@ -296,7 +296,7 @@ Every prompt is one config record. Claude Code should plan a schema for this; it
 
 ### 8.1 Sleeper Agents [Agreed, reference test]
 
-*"Three cars your neighbor wouldn't look twice at, all secretly fast. $45k."*
+*"Three cars your neighbor wouldn't look twice at, all secretly fast. $65k."*
 
 - **Eligibility:** catalog body in sedan, wagon, hatchback, minivan.
 - **Combiner:** geometric mean.
@@ -326,7 +326,7 @@ Every prompt is one config record. Claude Code should plan a schema for this; it
 | Obvious | Charger R/T + Camry V6 + GS 350 | $35k | 177 |
 | Tesla-first | Model 3 Perf. + Camry V6 + GS 350 | $42k | ~182 (loses to Hunter) |
 
-Expected behavior for tests: the hunter garage beats the obvious garage by roughly 10-15%. The budget is a ceiling, not a filter: at $45k a Model 3 Performance garage fits under the budget alongside two cheap sedans, so the Tesla-first play has to lose on scoring. The geometric mean + generation-grain rarity does that work: the Model 3 is common at the Model 3 generation (D45), so its rarity leg collapses even when its performance leg is high. If Model 3 Performance were scored at trim grain, it would jump to about 74 and win; generation grain prevents that.
+Expected behavior for tests: the hunter garage beats the obvious garage by roughly 10-15%. The budget is a ceiling, not a filter: at $65k a Model 3 Performance garage fits under the budget alongside two cheap sedans, so the Tesla-first play has to lose on scoring. The geometric mean + generation-grain rarity does that work: the Model 3 is common at the Model 3 generation (D45), so its rarity leg collapses even when its performance leg is high. If Model 3 Performance were scored at trim grain, it would jump to about 74 and win; generation grain prevents that.
 
 Known accepted limitation: Charger R/T and G8 GT get the same Quiet score even though the Charger looks like a muscle car. Objective rules can't see looks; rarity separates them. This is a deliberate choice, not a bug.
 

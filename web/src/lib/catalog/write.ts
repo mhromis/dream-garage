@@ -108,6 +108,15 @@ export interface ResolvedEngine {
   conflict: boolean;
 }
 
+// variants.displacement_l is numeric(4,2). Round to that precision so the
+// value used for identity (sibling lookup, insert re-read) is the value
+// Postgres stores: vPIC reports the W8 as 3.999, stored as 4.00, and an
+// unrounded 3.999 made the re-read miss its own row
+// (supabase_variant_insert_vanished).
+export function toStoredDisplacement(l: number | null): number | null {
+  return l == null ? null : Math.round(l * 100) / 100;
+}
+
 // EPA overrides vPIC only on a confident conflict. An uncertain EPA
 // pick keeps vPIC's values for identity and storage; the conflict
 // flag is still useful to the caller for a check_me on the trim.
@@ -118,14 +127,14 @@ export function resolveEngine(
   if (conflict && epaConfident && epa) {
     return {
       cylinders: epa.cylinders,
-      displacementL: epa.displacementL,
+      displacementL: toStoredDisplacement(epa.displacementL),
       source: "epa_override",
       conflict: true,
     };
   }
   return {
     cylinders: vpic.cylinders,
-    displacementL: vpic.displacementL,
+    displacementL: toStoredDisplacement(vpic.displacementL),
     source: "vpic",
     conflict,
   };
